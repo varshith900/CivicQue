@@ -1,0 +1,33 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Issue before/after photos:
+    // Direct client reads and writes are denied so all access goes through
+    // /api/media/upload and /api/media/file, which enforce issue existence,
+    // image ownership, worker assignment, and coordinator ward authorization.
+    match /issues/{issueId}/{imageType}/{fileId} {
+      allow read, write: if false;
+    }
+
+    // Draft uploads: owner-only read; writes via /api/media/upload only.
+    match /drafts/{userId}/{draftId}/{fileId} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    // User profile photos: owner-only read; writes via /api/media/upload only.
+    match /users/{userId}/profile/{fileId} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

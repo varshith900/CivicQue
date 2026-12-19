@@ -1,0 +1,198 @@
+import { FieldWorker, SanitationIssue } from "@/types/civic";
+
+export const MOCK_WORKERS: FieldWorker[] = [
+  { id: "w-1", name: "Ramesh Kumar", ward: "Ward 14 - Oakwood", activeTasks: 2 },
+  { id: "w-2", name: "Anita Sharma", ward: "Ward 15 - Market Central", activeTasks: 1 },
+  { id: "w-3", name: "Vikram Patel", ward: "Ward 12 - Green Park", activeTasks: 2 },
+  { id: "w-4", name: "Meena Devi", ward: "Ward 18 - Riverside", activeTasks: 0 },
+];
+
+export const INITIAL_ISSUES: SanitationIssue[] = [
+  {
+    id: "CQ-1042",
+    title: "Overflowing community bin near Oak & 4th Ave",
+    description:
+      "Public twin-bin has been overflowing since yesterday evening. Stray animals are scattering waste onto the sidewalk.",
+    category: "overflowing_bin",
+    status: "assigned",
+    priority: "urgent",
+    ward: "Ward 14 - Oakwood",
+    address: "Oak Street & 4th Avenue",
+    landmark: "Opposite Oakwood Metro Gate 2",
+    latitude: 28.6139,
+    longitude: 77.209,
+    reportedBy: "Priya Nair",
+    assignedTo: "Ramesh Kumar",
+    upvotes: 24,
+    upvotedByCurrentUser: false,
+    beforePhotoUrl:
+      "https://images.unsplash.com/photo-1530587191325-3db32d826c18?auto=format&fit=crop&w=800&q=75",
+    slaDeadline: "2026-12-20T10:00:00Z",
+    approachingSla: true,
+    createdAt: "2026-12-19T08:15:00Z",
+    updatedAt: "2026-12-19T11:30:00Z",
+    activityHistory: [
+      {
+        id: "act-1",
+        timestamp: "2026-12-19 08:15",
+        actor: "Priya Nair (Resident)",
+        action: "Reported issue with photo and GPS pin",
+      },
+      {
+        id: "act-2",
+        timestamp: "2026-12-19 11:30",
+        actor: "Ward Coordinator",
+        action: "Assigned to Ramesh Kumar (Urgent SLA)",
+      },
+    ],
+  },
+  {
+    id: "CQ-1041",
+    title: "Illegal construction & plastic dumping in Market Lane",
+    description:
+      "Unmarked truck dumped bags of mixed plastic and rubble behind the vegetable market.",
+    category: "illegal_dumping",
+    status: "reported",
+    priority: "high",
+    ward: "Ward 15 - Market Central",
+    address: "Market Lane, Sector 3",
+    landmark: "Behind Central Vegetable Mandi",
+    latitude: 28.6185,
+    longitude: 77.2145,
+    reportedBy: "Arjun Mehta",
+    upvotes: 18,
+    upvotedByCurrentUser: true,
+    beforePhotoUrl:
+      "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=800&q=75",
+    slaDeadline: "2026-12-20T16:00:00Z",
+    approachingSla: true,
+    createdAt: "2026-12-19T07:40:00Z",
+    updatedAt: "2026-12-19T07:40:00Z",
+    activityHistory: [
+      {
+        id: "act-3",
+        timestamp: "2026-12-19 07:40",
+        actor: "Arjun Mehta (Resident)",
+        action: "Submitted illegal dumping report",
+      },
+    ],
+  },
+  {
+    id: "CQ-1040",
+    title: "Missed door-to-door collection on Elm Row",
+    description:
+      "Collection van skipped houses 14 through 28 this morning. Segregated bins are still outside.",
+    category: "missed_collection",
+    status: "in_progress",
+    priority: "medium",
+    ward: "Ward 12 - Green Park",
+    address: "14-28 Elm Row",
+    landmark: "Near Green Park Primary School",
+    latitude: 28.6095,
+    longitude: 77.202,
+    reportedBy: "Priya Nair",
+    assignedTo: "Vikram Patel",
+    upvotes: 9,
+    upvotedByCurrentUser: false,
+    beforePhotoUrl:
+      "https://images.unsplash.com/photo-1526951521990-620dc14c214b?auto=format&fit=crop&w=800&q=75",
+    slaDeadline: "2026-12-21T12:00:00Z",
+    approachingSla: false,
+    createdAt: "2026-12-18T14:20:00Z",
+    updatedAt: "2026-12-19T09:05:00Z",
+    activityHistory: [
+      {
+        id: "act-4",
+        timestamp: "2026-12-18 14:20",
+        actor: "Priya Nair (Resident)",
+        action: "Reported missed collection",
+      },
+      {
+        id: "act-5",
+        timestamp: "2026-12-19 09:05",
+        actor: "Vikram Patel (Field Worker)",
+        action: "Started cleanup & collection",
+      },
+    ],
+  },
+  {
+    id: "CQ-1039",
+    title: "Clogged storm drain with plastic bottles",
+    description:
+      "Stormwater grate is blocked by single-use plastics and leaves, causing water pooling.",
+    category: "drainage_waste",
+    status: "pending_verification",
+    priority: "high",
+    ward: "Ward 14 - Oakwood",
+    address: "22 Cedar Boulevard",
+    landmark: "Next to City Pharmacy",
+    latitude: 28.6152,
+    longitude: 77.2055,
+    reportedBy: "Sonal Gupta",
+    assignedTo: "Ramesh Kumar",
+    upvotes: 15,
+    upvotedByCurrentUser: false,
+    beforePhotoUrl:
+      "https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=800&q=75",
+    afterPhotoUrl:
+      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=75",
+    slaDeadline: "2026-12-20T18:00:00Z",
+    approachingSla: false,
+    createdAt: "2026-12-18T10:00:00Z",
+    updatedAt: "2026-12-19T13:10:00Z",
+    activityHistory: [
+      {
+        id: "act-6",
+        timestamp: "2026-12-18 10:00",
+        actor: "Sonal Gupta (Resident)",
+        action: "Reported clogged storm drain",
+      },
+      {
+        id: "act-7",
+        timestamp: "2026-12-19 13:10",
+        actor: "Ramesh Kumar (Field Worker)",
+        action: "Submitted after-cleanup photo proof",
+      },
+    ],
+  },
+  {
+    id: "CQ-1038",
+    title: "Street litter hotspot near bus shelter",
+    description:
+      "Food wrappers and cups accumulating around the riverside bus stop.",
+    category: "street_litter",
+    status: "resolved",
+    priority: "low",
+    ward: "Ward 18 - Riverside",
+    address: "Riverside Bus Stop 4",
+    landmark: "Adjacent to Footbridge",
+    latitude: 28.621,
+    longitude: 77.211,
+    reportedBy: "Priya Nair",
+    assignedTo: "Meena Devi",
+    upvotes: 11,
+    upvotedByCurrentUser: false,
+    beforePhotoUrl:
+      "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=75",
+    afterPhotoUrl:
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=75",
+    slaDeadline: "2026-12-19T18:00:00Z",
+    approachingSla: false,
+    createdAt: "2026-12-17T15:30:00Z",
+    updatedAt: "2026-12-18T17:45:00Z",
+    activityHistory: [
+      {
+        id: "act-8",
+        timestamp: "2026-12-17 15:30",
+        actor: "Priya Nair (Resident)",
+        action: "Reported street litter",
+      },
+      {
+        id: "act-9",
+        timestamp: "2026-12-18 17:45",
+        actor: "Ward Coordinator",
+        action: "Verified cleanup and marked Resolved",
+      },
+    ],
+  },
+];

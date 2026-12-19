@@ -1,0 +1,504 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function userDocExists() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function userData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function userRole() {
+      return userDocExists() ? userData().role : "resident";
+    }
+
+    function isResident() {
+      return isSignedIn() && userRole() == "resident";
+    }
+
+    function isWorker() {
+      return isSignedIn() && userRole() == "worker";
+    }
+
+    function isCoordinator() {
+      return isSignedIn() && userRole() == "coordinator";
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Ward authorization for coordinators:
+    // Matches either primary `ward` or an entry in `authorizedWards` list.
+    function isCoordinatorInWard(ward) {
+      return isCoordinator()
+        && ward is string
+        && ward.size() > 0
+        && (
+          ("ward" in userData() && userData().ward is string && userData().ward == ward)
+          || ("authorizedWards" in userData() && userData().authorizedWards is list && ward in userData().authorizedWards)
+        );
+    }
+
+    function isNonEmptyString(val) {
+      return val is string && val.size() > 0;
+    }
+
+    function isValidCategory(category) {
+      return category in [
+        "overflowing_bin",
+        "illegal_dumping",
+        "missed_collection",
+        "street_litter",
+        "poor_segregation",
+        "drainage_waste"
+      ];
+    }
+
+    function isValidPriority(priority) {
+      return priority in ["low", "medium", "high", "urgent"];
+    }
+
+    function isValidStatus(status) {
+      return status in [
+        "reported",
+        "assigned",
+        "in_progress",
+        "pending_verification",
+        "resolved"
+      ];
+    }
+
+    function issueExists(issueId) {
+      return exists(/databases/$(database)/documents/issues/$(issueId));
+    }
+
+    function issueData(issueId) {
+      return get(/databases/$(database)/documents/issues/$(issueId)).data;
+    }
+
+    function isIssueReporter(issue) {
+      return isSignedIn()
+        && (
+          ("reportedByUid" in issue && issue.reportedByUid is string && issue.reportedByUid == request.auth.uid)
+          || ("reporterId" in issue && issue.reporterId is string && issue.reporterId == request.auth.uid)
+        );
+    }
+
+    function isAssignedWorker(issue) {
+      return isWorker()
+        && "assignedToId" in issue
+        && issue.assignedToId is string
+        && issue.assignedToId == request.auth.uid;
+    }
+
+    // =========================================================================
+    // Users Collection: /users/{uid}
+    // =========================================================================
+    match /users/{uid} {
+      // Users can read their own profile.
+      // Coordinators can read worker profiles within their authorized ward(s).
+      allow get: if isOwner(uid)
+        || isAdmin()
+        || (
+          isCoordinator()
+          && resource.data.role == "worker"
+          && isCoordinatorInWard(resource.data.ward)
+        );
+
+      allow list: if isAdmin()
+        || (
+          isCoordinator()
+          && resource.data.role == "worker"
+          && isCoordinatorInWard(resource.data.ward)
+        );
+
+      // Self-registration via client is strictly locked to 'resident' role
+      // with no administrative or elevated fields.
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.role == "resident"
+        && request.resource.data.keys().hasOnly([
+          "uid",
+          "email",
+          "fullName",
+          "phone",
+          "role",
+          "ward",
+          "address",
+          "createdAt",
+          "updatedAt"
+        ])
+        && !("isAdmin" in request.resource.data)
+        && !("admin" in request.resource.data)
+        && !("permissions" in request.resource.data)
+        && !("authorizedWards" in request.resource.data);
+
+      // Users can only update permitted profile fields on their own document.
+      // Role, uid, createdAt, and administrative permissions are strictly immutable.
+      // Workers and coordinators cannot change their own ward (prevents cross-ward bypass).
+      allow update: if isOwner(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          "uid",
+          "role",
+          "createdAt",
+          "isAdmin",
+          "admin",
+          "permissions",
+          "authorizedWards",
+          "assignedWards"
+        ])
+        && (
+          (
+            userRole() == "resident"
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "fullName",
+              "phone",
+              "ward",
+              "address",
+              "email",
+              "updatedAt"
+            ])
+          )
+          || (
+            userRole() in ["worker", "coordinator"]
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              "fullName",
+              "phone",
+              "email",
+              "updatedAt"
+            ])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // Issues Collection: /issues/{issueId}
+    // =========================================================================
+    match /issues/{issueId} {
+      // Public issue information is readable by authenticated users.
+      // Sensitive private reporter details live in /issues/{issueId}/private/{docId}.
+      allow read: if isSignedIn();
+
+      // Any authenticated user (resident/etc.) can create a legitimate report
+      // starting in 'reported' status with valid required fields.
+      allow create: if isSignedIn()
+        && request.resource.data.status == "reported"
+        && isValidCategory(request.resource.data.category)
+        && request.resource.data.priority in ["low", "medium"]
+        && isNonEmptyString(request.resource.data.title)
+        && isNonEmptyString(request.resource.data.description)
+        && isNonEmptyString(request.resource.data.ward)
+        && isNonEmptyString(request.resource.data.address)
+        && isNonEmptyString(request.resource.data.beforePhotoUrl)
+        && request.resource.data.latitude is number
+        && request.resource.data.latitude >= -90
+        && request.resource.data.latitude <= 90
+        && request.resource.data.longitude is number
+        && request.resource.data.longitude >= -180
+        && request.resource.data.longitude <= 180
+        && request.resource.data.reportedByUid == request.auth.uid
+        && request.resource.data.upvotes is int
+        && request.resource.data.upvotes >= 0
+        && request.resource.data.upvotes <= 1
+        && !("assignedTo" in request.resource.data)
+        && !("assignedToId" in request.resource.data)
+        && !("assignedAt" in request.resource.data)
+        && !("afterPhotoUrl" in request.resource.data)
+        && !("completionNote" in request.resource.data)
+        && !("proofSubmittedAt" in request.resource.data)
+        && !("closedAt" in request.resource.data)
+        && !("rejectionReason" in request.resource.data);
+
+      allow update: if isSignedIn() && (
+        // 1. Upvote toggle (any signed-in user, +/- 1 only, non-negative)
+        (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(["upvotes"])
+          && request.resource.data.upvotes is int
+          && request.resource.data.upvotes >= 0
+          && (
+            request.resource.data.upvotes == resource.data.upvotes + 1
+            || request.resource.data.upvotes == resource.data.upvotes - 1
+          )
+        )
+
+        // 2. Reporter editing their own report while still in 'reported' status
+        || (
+          isIssueReporter(resource.data)
+          && resource.data.status == "reported"
+          && request.resource.data.status == "reported"
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "title",
+            "description",
+            "address",
+            "landmark",
+            "updatedAt"
+          ])
+          && isNonEmptyString(request.resource.data.title)
+          && isNonEmptyString(request.resource.data.description)
+          && isNonEmptyString(request.resource.data.address)
+        )
+
+        // 3. Assigned Worker transitions & progress updates
+        || (
+          isAssignedWorker(resource.data)
+          && (
+            // 3a. Start work: assigned -> in_progress
+            (
+              resource.data.status == "assigned"
+              && request.resource.data.status == "in_progress"
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                "status",
+                "updatedAt",
+                "activityHistory"
+              ])
+            )
+            // 3b. Submit completion proof: in_progress -> pending_verification
+            || (
+              resource.data.status == "in_progress"
+              && request.resource.data.status == "pending_verification"
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                "status",
+                "afterPhotoUrl",
+                "completionNote",
+                "proofSubmittedAt",
+                "rejectionReason",
+                "aiVerification",
+                "aiVerificationError",
+                "updatedAt",
+                "activityHistory"
+              ])
+              && isNonEmptyString(request.resource.data.afterPhotoUrl)
+              && isNonEmptyString(request.resource.data.completionNote)
+              && isNonEmptyString(request.resource.data.proofSubmittedAt)
+            )
+            // 3c. Attach advisory AI verification result while pending_verification
+            || (
+              resource.data.status == "pending_verification"
+              && request.resource.data.status == "pending_verification"
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                "aiVerification",
+                "aiVerificationError"
+              ])
+            )
+          )
+        )
+
+        // 4. Ward Coordinator transitions & management (strictly within authorized ward)
+        || (
+          isCoordinatorInWard(resource.data.ward)
+          && (
+            // 4a. Assign or reassign worker: reported -> assigned OR assigned -> assigned
+            (
+              resource.data.status in ["reported", "assigned"]
+              && request.resource.data.status == "assigned"
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                "status",
+                "assignedTo",
+                "assignedToId",
+                "assignedAt",
+                "updatedAt",
+                "activityHistory"
+              ])
+              && isNonEmptyString(request.resource.data.assignedTo)
+              && isNonEmptyString(request.resource.data.assignedToId)
+              && isNonEmptyString(request.resource.data.assignedAt)
+            )
+            // 4b. Verify completion & resolve: pending_verification -> resolved
+            // Requires afterPhotoUrl, completionNote, valid assignedToId, and coordinator != worker.
+            || (
+              resource.data.status == "pending_verification"
+              && request.resource.data.status == "resolved"
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                "status",
+                "closedAt",
+                "updatedAt",
+                "activityHistory"
+              ])
+              && "afterPhotoUrl" in resource.data
+              && isNonEmptyString(resource.data.afterPhotoUrl)
+              && "completionNote" in resource.data
+              && isNonEmptyString(resource.data.completionNote)
+              && "assignedToId" in resource.data
+              && isNonEmptyString(resource.data.assignedToId)
+              && "assignedTo" in resource.data
+              && isNonEmptyString(resource.data.assignedTo)
+              && resource.data.assignedToId != request.auth.uid
+              && isNonEmptyString(request.resource.data.closedAt)
+            )
+            // 4c. Reject verification: pending_verification -> in_progress
+            || (
+              resource.data.status == "pending_verification"
+              && request.resource.data.status == "in_progress"
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                "status",
+                "rejectionReason",
+                "updatedAt",
+                "activityHistory"
+              ])
+              && isNonEmptyString(request.resource.data.rejectionReason)
+            )
+            // 4d. Update priority / SLA deadline without changing status
+            || (
+              request.resource.data.status == resource.data.status
+              && isValidPriority(request.resource.data.priority)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                "priority",
+                "slaDeadline",
+                "updatedAt",
+                "activityHistory"
+              ])
+            )
+          )
+        )
+      );
+
+      // Issues cannot be deleted from clients to preserve auditability.
+      allow delete: if false;
+
+      // -----------------------------------------------------------------------
+      // Issue Subcollections
+      // -----------------------------------------------------------------------
+
+      // Activity / audit events: /issues/{issueId}/events/{eventId}
+      match /events/{eventId} {
+        allow read: if isSignedIn();
+
+        allow create: if isSignedIn()
+          && issueExists(issueId)
+          && request.resource.data.actorUid == request.auth.uid
+          && isNonEmptyString(request.resource.data.action)
+          && isNonEmptyString(request.resource.data.timestamp)
+          && (
+            isCoordinatorInWard(issueData(issueId).ward)
+            || isAssignedWorker(issueData(issueId))
+            || (
+              isIssueReporter(issueData(issueId))
+              && issueData(issueId).status == "reported"
+            )
+          );
+
+        allow update, delete: if false;
+      }
+
+      // Per-user upvotes: /issues/{issueId}/upvotes/{uid}
+      match /upvotes/{uid} {
+        allow read: if isSignedIn();
+        allow create: if isOwner(uid) && issueExists(issueId);
+        allow update: if false;
+        allow delete: if isOwner(uid);
+      }
+
+      // Private reporter details: /issues/{issueId}/private/{docId}
+      match /private/{docId} {
+        allow read: if isSignedIn()
+          && issueExists(issueId)
+          && (
+            isIssueReporter(issueData(issueId))
+            || isCoordinatorInWard(issueData(issueId).ward)
+            || isAdmin()
+          );
+
+        allow create: if isSignedIn()
+          && issueExists(issueId)
+          && request.resource.data.reporterUid == request.auth.uid
+          && isIssueReporter(issueData(issueId));
+
+        allow update: if isSignedIn()
+          && issueExists(issueId)
+          && isIssueReporter(issueData(issueId))
+          && request.resource.data.reporterUid == resource.data.reporterUid;
+
+        allow delete: if false;
+      }
+    }
+
+    // =========================================================================
+    // Notifications Collection: /notifications/{notificationId}
+    // =========================================================================
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      // Only trusted server operations (Admin SDK) may create notifications.
+      allow create: if false;
+
+      // Recipients may only mark their own notifications as read.
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["isRead"])
+        && request.resource.data.isRead is bool;
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // SLA Configurations: /slaConfigs/{configId} and /sla_configs/{configId}
+    // =========================================================================
+    match /slaConfigs/{configId} {
+      allow read: if isSignedIn();
+
+      allow create, update: if isCoordinator()
+        && isValidPriority(request.resource.data.priority)
+        && request.resource.data.durationHours is number
+        && request.resource.data.durationHours >= 1
+        && request.resource.data.durationHours <= 720;
+
+      allow delete: if false;
+    }
+
+    match /sla_configs/{configId} {
+      allow read: if isSignedIn();
+
+      allow create, update: if isCoordinator()
+        && isValidPriority(request.resource.data.priority)
+        && request.resource.data.durationHours is number
+        && request.resource.data.durationHours >= 1
+        && request.resource.data.durationHours <= 720;
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // Administrative & Reference Collections
+    // =========================================================================
+    match /wards/{wardId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /admins/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isAdmin() || isCoordinator();
+      allow write: if false;
+    }
+
+    // =========================================================================
+    // Default Deny Catch-All
+    // =========================================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

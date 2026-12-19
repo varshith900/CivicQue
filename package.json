@@ -6,14 +6,29 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:rules": "firebase emulators:exec --project civicque-rules-test --only firestore \"node --test tests/firestore.rules.test.mjs\"",
+    "test:verify": "node --import ./tests/ts-alias-loader.mjs --test tests/verify-cleanup.test.mts",
+    "test:identity": "node --import ./tests/ts-alias-loader.mjs --test tests/identity-isolation.test.mts",
+    "test:upvote": "node --import ./tests/ts-alias-loader.mjs --test tests/upvote-atomic.test.mts",
+    "test:media": "node --import ./tests/ts-alias-loader.mjs --test tests/media-storage.test.mts",
+    "test:lifecycle": "node --import ./tests/ts-alias-loader.mjs --test tests/media-lifecycle.test.mts"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
+    "@types/leaflet": "^1.9.23",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

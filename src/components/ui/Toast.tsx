@@ -11,7 +11,7 @@ export function ToastContainer() {
 
   return (
     <div
-      className="fixed bottom-20 right-4 z-50 flex w-full max-w-sm flex-col gap-2 sm:bottom-6"
+      className="fixed bottom-4 left-3 right-3 z-50 flex flex-col gap-2 sm:bottom-6 sm:left-auto sm:right-4 sm:w-full sm:max-w-sm pb-safe"
       aria-live="polite"
     >
       {toasts.map((toast) => {
@@ -23,23 +23,23 @@ export function ToastContainer() {
             : Info;
         const iconColor =
           toast.variant === "success"
-            ? "text-[#10B981]"
+            ? "text-[#16A67A]"
             : toast.variant === "warning"
-            ? "text-amber-500"
+            ? "text-[#E6B65C]"
             : toast.variant === "error"
-            ? "text-red-500"
-            : "text-sky-500";
+            ? "text-red-400"
+            : "text-[#63D8E8]";
 
         return (
           <div
             key={toast.id}
-            className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-lg"
+            className="flex items-start gap-3 rounded-2xl border border-[#263C56] bg-[#152C48]/95 p-4 text-[#F5F8FF] shadow-[var(--shadow-elevated)] backdrop-blur-md"
           >
             <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${iconColor}`} />
             <div className="flex-1 text-sm">
-              <p className="font-semibold text-slate-900">{toast.title}</p>
+              <p className="font-semibold text-[#F5F8FF]">{toast.title}</p>
               {toast.description && (
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-[#A5B4C8]">
                   {toast.description}
                 </p>
               )}
@@ -47,7 +47,7 @@ export function ToastContainer() {
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
-              className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+              className="rounded-md p-1 text-[#A5B4C8] hover:bg-[#10243D] hover:text-[#F5F8FF] cursor-pointer"
               aria-label="Dismiss notification"
             >
               <X className="h-4 w-4" />

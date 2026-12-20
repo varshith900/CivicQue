@@ -1,15 +1,8 @@
 "use client";
 
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import React, { createContext, useCallback, useContext, useEffect } from "react";
 import {
   LanguageCode,
-  SUPPORTED_LANGUAGES,
   TRANSLATIONS,
   TranslationDictionary,
 } from "@/lib/i18n";
@@ -25,48 +18,23 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(
   undefined
 );
 
-const STORAGE_KEY = "civicque_lang";
-
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<LanguageCode>(() => {
-    if (typeof window === "undefined") return "en";
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY) as LanguageCode;
-      if (saved && saved in TRANSLATIONS) {
-        return saved;
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-    return "en";
-  });
-
-  const setLanguage = useCallback((lang: LanguageCode) => {
-    setLanguageState(lang);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      // Ignore storage access errors
-    }
+  const setLanguage = useCallback(() => {
+    // Language switching removed; interface remains English.
   }, []);
 
-  const langMeta =
-    SUPPORTED_LANGUAGES.find((l) => l.code === language) ??
-    SUPPORTED_LANGUAGES[0];
-  const dir = langMeta.dir ?? "ltr";
-
   useEffect(() => {
-    document.documentElement.lang = language;
-    document.documentElement.dir = dir;
-  }, [language, dir]);
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
+  }, []);
 
   return (
     <LanguageContext.Provider
       value={{
-        language,
+        language: "en",
         setLanguage,
-        t: TRANSLATIONS[language],
-        dir,
+        t: TRANSLATIONS.en,
+        dir: "ltr",
       }}
     >
       {children}

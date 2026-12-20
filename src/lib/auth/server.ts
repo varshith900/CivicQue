@@ -16,6 +16,7 @@ export interface ServerSessionUser {
   phone: string;
   role: UserRole;
   ward: string | null;
+  isAdmin?: boolean;
 }
 
 export function normalizeRole(value: unknown): UserRole {
@@ -72,6 +73,7 @@ export async function getServerSession(): Promise<ServerSessionUser | null> {
       phone: (userData?.phone as string) || decoded.phone_number || "",
       role,
       ward: (userData?.ward as string) || null,
+      isAdmin: Boolean(decoded.admin === true || userData?.isAdmin === true),
     };
   } catch {
     return null;
@@ -156,4 +158,39 @@ export async function requireApiRole(
       ),
     };
   }
+}
+
+export async function requireServerAdmin(): Promise<ServerSessionUser> {
+  const session = await getServerSession();
+  if (!session) {
+    redirect("/login?redirect=/admin");
+  }
+  if (!session.isAdmin) {
+    redirect(`/${session.role}`);
+  }
+  return session;
+}
+
+export async function requireAdminApi(): Promise<
+  | { session: ServerSessionUser; errorResponse?: undefined }
+  | { session?: undefined; errorResponse: NextResponse }
+> {
+  const session = await getServerSession();
+  if (!session) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "Authentication required." },
+        { status: 401 }
+      ),
+    };
+  }
+  if (!session.isAdmin) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "Forbidden: administrator access required." },
+        { status: 403 }
+      ),
+    };
+  }
+  return { session };
 }

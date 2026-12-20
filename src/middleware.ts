@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED_PREFIXES = ["/resident", "/worker", "/coordinator", "/report"];
+const PROTECTED_PREFIXES = ["/resident", "/worker", "/coordinator", "/report", "/admin"];
 const SESSION_COOKIE_NAME = "civicque_session";
 
 export function middleware(request: NextRequest) {

@@ -39,7 +39,7 @@ const SanitationMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-72 w-full animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
+      <div className="h-72 w-full animate-pulse rounded-xl border border-[#263C56] bg-[#0B1F36]" />
     ),
   }
 );
@@ -163,14 +163,14 @@ export function ResidentDashboard() {
   if (isAuthLoading) {
     return (
       <div className="space-y-6">
-        <div className="h-32 animate-pulse rounded-2xl border border-slate-200 bg-slate-100" />
+        <div className="h-32 animate-pulse rounded-2xl border border-[#263C56] bg-[#10243D]" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="h-24 animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
-          <div className="h-24 animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
-          <div className="h-24 animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
-          <div className="h-24 animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
+          <div className="h-24 animate-pulse rounded-2xl border border-[#263C56] bg-[#10243D]" />
+          <div className="h-24 animate-pulse rounded-2xl border border-[#263C56] bg-[#10243D]" />
+          <div className="h-24 animate-pulse rounded-2xl border border-[#263C56] bg-[#10243D]" />
+          <div className="h-24 animate-pulse rounded-2xl border border-[#263C56] bg-[#10243D]" />
         </div>
-        <div className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-slate-100" />
+        <div className="h-80 animate-pulse rounded-2xl border border-[#263C56] bg-[#10243D]" />
       </div>
     );
   }
@@ -179,10 +179,10 @@ export function ResidentDashboard() {
     return (
       <Card>
         <CardContent className="flex flex-col items-center justify-center gap-3 p-10 text-center">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-[#F5F8FF]">
             Sign in required
           </h2>
-          <p className="max-w-md text-sm text-slate-600">
+          <p className="max-w-md text-sm text-[#A5B4C8]">
             Please sign in with your CivicQue account to view your submitted
             sanitation reports and track their resolution.
           </p>
@@ -196,38 +196,55 @@ export function ResidentDashboard() {
 
   const filterTabs: { id: FeedFilter; label: string }[] = [
     { id: "all", label: "All Issues" },
-    { id: "nearby", label: currentUser.wardName ? `My Ward (${currentUser.wardName})` : "Nearby" },
+    {
+      id: "nearby",
+      label: currentUser.wardName ? `My Ward (${currentUser.wardName})` : "Nearby",
+    },
     { id: "open", label: "Open" },
     { id: "in_progress", label: "In Progress" },
-    { id: "resolved", label: "Resolved" },
+    { id: "resolved", label: "Completed" },
   ];
 
   return (
     <div className="space-y-6">
       {/* Welcome Banner */}
-      <div className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white shadow-sm sm:flex-row sm:items-center">
+      <div className="civic-preserve-dark relative flex flex-col justify-between gap-5 overflow-hidden rounded-2xl border border-[#263C56] bg-gradient-to-r from-[#0B1F36] via-[#10243D] to-[#0D2B3D] p-6 text-[#F5F8FF] shadow-[var(--shadow-elevated)] sm:flex-row sm:items-center">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1769FF] via-[#63D8E8] to-[#13B8A6]" />
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+            <span className="inline-flex items-center rounded-full border border-[#3D8BFF]/40 bg-[#1769FF]/15 px-2.5 py-0.5 text-xs font-medium text-[#63D8E8]">
               Citizen Portal
             </span>
-            {currentUser.wardName && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-200">
-                <MapPin className="h-3 w-3 text-emerald-400" />
+            {currentUser.wardName ? (
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#263C56] bg-[#0B1F36] px-2.5 py-0.5 text-xs font-medium text-[#F5F8FF]">
+                <MapPin className="h-3 w-3 text-[#13B8A6]" />
                 {currentUser.wardName}
+              </span>
+            ) : (
+              <a
+                href="#profile"
+                className="inline-flex items-center gap-1 rounded-full border border-[#E6B65C]/40 bg-[#E6B65C]/15 px-2.5 py-0.5 text-xs font-medium text-[#E6B65C] hover:underline"
+              >
+                <MapPin className="h-3 w-3" />
+                Add your location
+              </a>
+            )}
+            {currentUser.address && (
+              <span className="max-w-xs truncate text-xs text-[#A5B4C8]">
+                {currentUser.address}
               </span>
             )}
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F5F8FF] sm:text-3xl">
             Welcome back, {displayFirstName}
           </h1>
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-[#A5B4C8]">
             Track your sanitation reports, follow ward progress, and support
             neighbourhood priorities.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 self-start sm:self-center">
+        <div className="flex flex-wrap items-center gap-3 self-start sm:self-center">
           <NotificationCentre
             notifications={notifications}
             onMarkRead={markNotificationRead}
@@ -249,64 +266,64 @@ export function ResidentDashboard() {
       {/* Complaint Statistics */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
-          <CardContent className="flex items-center justify-between p-5">
+          <CardContent className="flex items-center justify-between p-5 pt-5">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#A5B4C8]">
                 Total Submitted
               </p>
-              <p className="mt-1 text-3xl font-bold tabular-nums text-slate-900">
+              <p className="mt-1 text-3xl font-bold tabular-nums text-[#F5F8FF]">
                 {myReports.length}
               </p>
             </div>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-[#166534]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#3D8BFF]/30 bg-[#1769FF]/15 text-[#3D8BFF]">
               <FileText className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="flex items-center justify-between p-5">
+          <CardContent className="flex items-center justify-between p-5 pt-5">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#A5B4C8]">
                 Open
               </p>
-              <p className="mt-1 text-3xl font-bold tabular-nums text-amber-600">
+              <p className="mt-1 text-3xl font-bold tabular-nums text-[#E6B65C]">
                 {openCount}
               </p>
             </div>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E6B65C]/30 bg-[#E6B65C]/15 text-[#E6B65C]">
               <Clock className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="flex items-center justify-between p-5">
+          <CardContent className="flex items-center justify-between p-5 pt-5">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#A5B4C8]">
                 In Progress
               </p>
-              <p className="mt-1 text-3xl font-bold tabular-nums text-sky-600">
+              <p className="mt-1 text-3xl font-bold tabular-nums text-[#63D8E8]">
                 {inProgressCount}
               </p>
             </div>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#63D8E8]/30 bg-[#13B8A6]/15 text-[#63D8E8]">
               <Activity className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="flex items-center justify-between p-5">
+          <CardContent className="flex items-center justify-between p-5 pt-5">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                Resolved
+              <p className="text-xs font-medium uppercase tracking-wider text-[#A5B4C8]">
+                Completed
               </p>
-              <p className="mt-1 text-3xl font-bold tabular-nums text-[#10B981]">
+              <p className="mt-1 text-3xl font-bold tabular-nums text-[#34D399]">
                 {resolvedCount}
               </p>
             </div>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-[#10B981]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#16A67A]/30 bg-[#16A67A]/15 text-[#16A67A]">
               <CheckCircle2 className="h-5 w-5" />
             </div>
           </CardContent>
@@ -319,7 +336,7 @@ export function ResidentDashboard() {
           <Button
             variant="outline"
             size="sm"
-            leftIcon={<Plus className="h-4 w-4 text-[#166534]" />}
+            leftIcon={<Plus className="h-4 w-4 text-[#63D8E8]" />}
           >
             New Sanitation Report
           </Button>
@@ -328,7 +345,7 @@ export function ResidentDashboard() {
           <Button
             variant="outline"
             size="sm"
-            leftIcon={<BarChart3 className="h-4 w-4 text-[#166534]" />}
+            leftIcon={<BarChart3 className="h-4 w-4 text-[#3D8BFF]" />}
           >
             Ward Analytics
           </Button>
@@ -337,7 +354,7 @@ export function ResidentDashboard() {
           <Button
             variant="ghost"
             size="sm"
-            leftIcon={<FileText className="h-4 w-4 text-slate-500" />}
+            leftIcon={<FileText className="h-4 w-4 text-[#A5B4C8]" />}
           >
             My Reports ({myReports.length})
           </Button>
@@ -346,7 +363,7 @@ export function ResidentDashboard() {
           <Button
             variant="ghost"
             size="sm"
-            leftIcon={<Filter className="h-4 w-4 text-slate-500" />}
+            leftIcon={<Filter className="h-4 w-4 text-[#A5B4C8]" />}
           >
             Neighbourhood Feed ({issues.length})
           </Button>
@@ -364,7 +381,7 @@ export function ResidentDashboard() {
           </CardHeader>
           <CardContent>
             {isIssuesLoading ? (
-              <div className="h-80 w-full animate-pulse rounded-xl bg-slate-100" />
+              <div className="h-80 w-full animate-pulse rounded-xl bg-[#0B1F36]" />
             ) : (
               <SanitationMap issues={filteredFeed} heightClass="h-80" />
             )}
@@ -381,9 +398,9 @@ export function ResidentDashboard() {
           <CardContent className="space-y-3">
             {isIssuesLoading ? (
               <div className="space-y-3">
-                <div className="h-16 animate-pulse rounded-lg bg-slate-100" />
-                <div className="h-16 animate-pulse rounded-lg bg-slate-100" />
-                <div className="h-16 animate-pulse rounded-lg bg-slate-100" />
+                <div className="h-16 animate-pulse rounded-lg bg-[#0B1F36]" />
+                <div className="h-16 animate-pulse rounded-lg bg-[#0B1F36]" />
+                <div className="h-16 animate-pulse rounded-lg bg-[#0B1F36]" />
               </div>
             ) : myReports.length === 0 ? (
               <EmptyState
@@ -396,20 +413,22 @@ export function ResidentDashboard() {
                   key={issue.id}
                   type="button"
                   onClick={() => setSelectedIssueId(issue.id)}
-                  className="flex w-full items-start justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 text-left transition-colors hover:border-emerald-300 hover:bg-emerald-50/30"
+                  className="flex w-full items-start justify-between gap-3 rounded-xl border border-[#263C56] bg-[#0B1F36] p-3 text-left transition-colors hover:border-[#3D8BFF]/60 hover:bg-[#152C48] cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900">
+                    <p className="truncate text-sm font-semibold text-[#F5F8FF]">
                       {issue.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-[#A5B4C8]">
                       {issue.id} • {CATEGORY_LABELS[issue.category]}
                     </p>
-                    <p className="mt-1 text-[11px] text-slate-400">
+                    <p className="mt-1 text-[11px] text-[#A5B4C8]/75">
                       {formatShortDate(issue.createdAt)}
                     </p>
                   </div>
-                  <StatusBadge status={issue.status} />
+                  <div className="shrink-0">
+                    <StatusBadge status={issue.status} />
+                  </div>
                 </button>
               ))
             )}
@@ -428,7 +447,7 @@ export function ResidentDashboard() {
               </CardDescription>
             </div>
             <div className="relative w-full sm:w-72">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A5B4C8]" />
               <input
                 type="search"
                 value={searchQuery}
@@ -438,14 +457,14 @@ export function ResidentDashboard() {
                 }}
                 placeholder="Search street, ward, category..."
                 aria-label="Search neighbourhood issues"
-                className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#166534]"
+                className="h-10 w-full rounded-xl border border-[#263C56] bg-[#0B1F36] pl-9 pr-3 text-sm text-[#F5F8FF] placeholder:text-[#A5B4C8]/65 focus:border-[#3D8BFF] focus:outline-none focus:ring-2 focus:ring-[#3D8BFF]/25"
               />
             </div>
           </div>
 
           {/* Filter Pills */}
           <div
-            className="flex flex-wrap gap-2"
+            className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
             role="tablist"
             aria-label="Filter neighbourhood issues"
           >
@@ -461,10 +480,10 @@ export function ResidentDashboard() {
                     setFeedFilter(tab.id);
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#166534] text-white shadow-xs"
-                      : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-gradient-to-r from-[#1769FF] to-[#13B8A6] text-[#F5F8FF] shadow-xs"
+                      : "border border-[#263C56] bg-[#0B1F36] text-[#A5B4C8] hover:border-[#3D8BFF]/40 hover:text-[#F5F8FF]"
                   }`}
                 >
                   {tab.label}
@@ -477,8 +496,8 @@ export function ResidentDashboard() {
         <CardContent>
           {isIssuesLoading ? (
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="h-64 animate-pulse rounded-xl bg-slate-100" />
-              <div className="h-64 animate-pulse rounded-xl bg-slate-100" />
+              <div className="h-64 animate-pulse rounded-xl bg-[#0B1F36]" />
+              <div className="h-64 animate-pulse rounded-xl bg-[#0B1F36]" />
             </div>
           ) : issuesError ? (
             <EmptyState
@@ -496,10 +515,10 @@ export function ResidentDashboard() {
                 {paginatedFeed.map((issue) => (
                   <article
                     key={issue.id}
-                    className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-md"
+                    className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#263C56] bg-[#0B1F36] transition-all hover:border-[#3D8BFF]/50 hover:shadow-lg"
                   >
                     {issue.beforePhotoUrl && (
-                      <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                      <div className="relative h-44 w-full overflow-hidden bg-[#10243D]">
                         <IssueImage
                           src={issue.beforePhotoUrl}
                           alt={issue.title}
@@ -511,33 +530,33 @@ export function ResidentDashboard() {
                     <div className="flex flex-1 flex-col justify-between gap-4 p-4">
                       <div className="space-y-2">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-[#166534]">
+                          <span className="rounded-md border border-[#3D8BFF]/30 bg-[#1769FF]/15 px-2 py-0.5 text-xs font-medium text-[#63D8E8]">
                             {CATEGORY_LABELS[issue.category]}
                           </span>
                           <StatusBadge status={issue.status} />
                         </div>
 
-                        <h3 className="text-base font-semibold text-slate-900">
+                        <h3 className="text-base font-semibold text-[#F5F8FF]">
                           {issue.title}
                         </h3>
 
-                        <p className="line-clamp-2 text-sm text-slate-600">
+                        <p className="line-clamp-2 text-sm text-[#A5B4C8]">
                           {issue.description}
                         </p>
 
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-slate-500">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-[#A5B4C8]">
                           <span className="flex items-center gap-1">
-                            <MapPin className="h-3.5 w-3.5 text-[#166534]" />
+                            <MapPin className="h-3.5 w-3.5 text-[#13B8A6]" />
                             {issue.ward}
                           </span>
                           <span className="flex items-center gap-1">
-                            <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                            <Calendar className="h-3.5 w-3.5 text-[#A5B4C8]" />
                             {formatShortDate(issue.createdAt)}
                           </span>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                      <div className="flex items-center justify-between gap-2 border-t border-[#263C56] pt-3">
                         <Button
                           variant="ghost"
                           size="sm"

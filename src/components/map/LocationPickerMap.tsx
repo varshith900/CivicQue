@@ -71,8 +71,8 @@ export default function LocationPickerMap({
     if (lat !== null && lng !== null) {
       const marker = L.circleMarker([lat, lng], {
         radius: 9,
-        fillColor: "#166534",
-        color: "#ffffff",
+        fillColor: "#1769FF",
+        color: "#F5F8FF",
         weight: 2.5,
         opacity: 1,
         fillOpacity: 0.95,
@@ -86,7 +86,7 @@ export default function LocationPickerMap({
   return (
     <div
       ref={containerRef}
-      className={`${heightClass} w-full overflow-hidden rounded-xl border border-slate-200`}
+      className={`${heightClass} w-full overflow-hidden rounded-xl border border-[#263C56]`}
       aria-label="Interactive map to pick issue location"
     />
   );

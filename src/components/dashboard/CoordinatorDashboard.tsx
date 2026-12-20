@@ -53,7 +53,7 @@ const SanitationMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-80 w-full animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
+      <div className="h-80 w-full animate-pulse rounded-xl border border-[#263C56] bg-[#0B1F36]" />
     ),
   }
 );
@@ -198,15 +198,16 @@ export function CoordinatorDashboard() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white shadow-sm sm:flex-row sm:items-center">
+      <div className="civic-preserve-dark relative flex flex-col justify-between gap-4 overflow-hidden rounded-2xl border border-[#263C56] bg-gradient-to-r from-[#0B1F36] via-[#10243D] to-[#0D2B3D] p-6 text-[#F5F8FF] shadow-[var(--shadow-elevated)] sm:flex-row sm:items-center">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1769FF] via-[#13B8A6] to-[#16A67A]" />
         <div>
-          <span className="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+          <span className="inline-flex items-center rounded-full border border-[#13B8A6]/40 bg-[#13B8A6]/15 px-2.5 py-0.5 text-xs font-medium text-[#63D8E8]">
             Municipal Command Centre
           </span>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-white">
-            Sanitation Operations & Dispatch
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#F5F8FF]">
+            Sanitation Operations &amp; Dispatch
           </h1>
-          <p className="mt-1 text-sm text-slate-300">
+          <p className="mt-1 text-sm text-[#A5B4C8]">
             Monitor ward SLAs, dispatch registered field workers, and verify
             completed cleanups.
           </p>
@@ -215,8 +216,7 @@ export function CoordinatorDashboard() {
           variant="outline"
           size="sm"
           onClick={() => setShowSlaModal(true)}
-          leftIcon={<Settings2 className="h-4 w-4" />}
-          className="border-slate-700 bg-slate-800 text-slate-100 hover:bg-slate-700"
+          leftIcon={<Settings2 className="h-4 w-4 text-[#63D8E8]" />}
         >
           SLA Targets
         </Button>
@@ -225,72 +225,72 @@ export function CoordinatorDashboard() {
       {/* Operations Overview KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
-          <CardContent className="flex items-center justify-between p-5">
+          <CardContent className="flex items-center justify-between p-5 pt-5">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#A5B4C8]">
                 Total / Open
               </p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">
+              <p className="mt-1 text-2xl font-bold tabular-nums text-[#F5F8FF]">
                 {metrics.totalReported}{" "}
-                <span className="text-sm font-medium text-amber-600">
+                <span className="text-sm font-medium text-[#E6B65C]">
                   ({metrics.openCount} open)
                 </span>
               </p>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3D8BFF]/30 bg-[#1769FF]/15 text-[#3D8BFF]">
               <Activity className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="flex items-center justify-between p-5">
+          <CardContent className="flex items-center justify-between p-5 pt-5">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                In Progress / Resolved
+              <p className="text-xs font-medium uppercase tracking-wider text-[#A5B4C8]">
+                In Progress / Completed
               </p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">
+              <p className="mt-1 text-2xl font-bold tabular-nums text-[#63D8E8]">
                 {metrics.inProgressCount}{" "}
-                <span className="text-sm font-medium text-emerald-600">
+                <span className="text-sm font-medium text-[#34D399]">
                   / {metrics.resolvedCount}
                 </span>
               </p>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-[#166534]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#16A67A]/30 bg-[#16A67A]/15 text-[#16A67A]">
               <CheckCircle2 className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="flex items-center justify-between p-5">
+          <CardContent className="flex items-center justify-between p-5 pt-5">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#A5B4C8]">
                 Overdue SLA
               </p>
               <p
                 className={`mt-1 text-2xl font-bold tabular-nums ${
-                  metrics.overdueCount > 0 ? "text-rose-600" : "text-slate-900"
+                  metrics.overdueCount > 0 ? "text-red-400" : "text-[#F5F8FF]"
                 }`}
               >
                 {metrics.overdueCount}
               </p>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-400/30 bg-red-500/15 text-red-400">
               <AlertTriangle className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="flex items-center justify-between p-5">
+          <CardContent className="flex items-center justify-between p-5 pt-5">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#A5B4C8]">
                 Workers / Avg Resolution
               </p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">
+              <p className="mt-1 text-2xl font-bold tabular-nums text-[#F5F8FF]">
                 {metrics.activeWorkersCount}{" "}
-                <span className="text-sm font-medium text-slate-500">
+                <span className="text-sm font-medium text-[#A5B4C8]">
                   •{" "}
                   {metrics.avgResolutionHours !== null
                     ? `${metrics.avgResolutionHours}h`
@@ -298,7 +298,7 @@ export function CoordinatorDashboard() {
                 </span>
               </p>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#13B8A6]/30 bg-[#13B8A6]/15 text-[#63D8E8]">
               <Users className="h-5 w-5" />
             </div>
           </CardContent>
@@ -307,7 +307,7 @@ export function CoordinatorDashboard() {
 
       {/* Navigation Tabs */}
       <div
-        className="flex flex-wrap gap-2 border-b border-slate-200 pb-3"
+        className="flex flex-nowrap gap-2 overflow-x-auto border-b border-[#263C56] pb-3 sm:flex-wrap sm:overflow-visible"
         role="tablist"
         aria-label="Command centre sections"
       >
@@ -320,10 +320,10 @@ export function CoordinatorDashboard() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#166534] text-white shadow-xs"
-                  : "bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  ? "bg-gradient-to-r from-[#1769FF] to-[#13B8A6] text-[#F5F8FF] shadow-xs"
+                  : "border border-[#263C56] bg-[#10243D] text-[#A5B4C8] hover:border-[#3D8BFF]/40 hover:text-[#F5F8FF]"
               }`}
             >
               <span>{tab.label}</span>
@@ -331,8 +331,8 @@ export function CoordinatorDashboard() {
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                     active
-                      ? "bg-emerald-700 text-white"
-                      : "bg-slate-100 text-slate-700"
+                      ? "bg-[#071426]/40 text-[#F5F8FF]"
+                      : "bg-[#0B1F36] text-[#63D8E8]"
                   }`}
                 >
                   {tab.count}
@@ -355,14 +355,14 @@ export function CoordinatorDashboard() {
                 </CardDescription>
               </div>
               <div className="relative w-full sm:w-72">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A5B4C8]" />
                 <input
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search ID, title, street..."
                   aria-label="Search dispatch queue"
-                  className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#166534]"
+                  className="h-10 w-full rounded-xl border border-[#263C56] bg-[#0B1F36] pl-9 pr-3 text-sm text-[#F5F8FF] placeholder:text-[#A5B4C8]/65 focus:border-[#3D8BFF] focus:outline-none focus:ring-2 focus:ring-[#3D8BFF]/25"
                 />
               </div>
             </div>
@@ -372,7 +372,7 @@ export function CoordinatorDashboard() {
                 value={wardFilter}
                 onChange={(e) => setWardFilter(e.target.value)}
                 aria-label="Filter by ward"
-                className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-700"
+                className="h-10 rounded-xl border border-[#263C56] bg-[#0B1F36] px-2.5 text-xs text-[#F5F8FF]"
               >
                 <option value="all">All Wards</option>
                 {wards.map((w) => (
@@ -386,7 +386,7 @@ export function CoordinatorDashboard() {
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 aria-label="Filter by category"
-                className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-700"
+                className="h-10 rounded-xl border border-[#263C56] bg-[#0B1F36] px-2.5 text-xs text-[#F5F8FF]"
               >
                 <option value="all">All Categories</option>
                 {Object.entries(CATEGORY_LABELS).map(([k, label]) => (
@@ -400,7 +400,7 @@ export function CoordinatorDashboard() {
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
                 aria-label="Filter by priority"
-                className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-700"
+                className="h-10 rounded-xl border border-[#263C56] bg-[#0B1F36] px-2.5 text-xs text-[#F5F8FF]"
               >
                 <option value="all">All Priorities</option>
                 {Object.entries(PRIORITY_LABELS).map(([k, label]) => (
@@ -414,7 +414,7 @@ export function CoordinatorDashboard() {
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 aria-label="Filter by status"
-                className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-700"
+                className="h-10 rounded-xl border border-[#263C56] bg-[#0B1F36] px-2.5 text-xs text-[#F5F8FF]"
               >
                 <option value="all">All Statuses</option>
                 {Object.entries(STATUS_LABELS).map(([k, label]) => (
@@ -425,12 +425,12 @@ export function CoordinatorDashboard() {
               </select>
 
               <div className="flex items-center gap-1.5">
-                <ArrowUpDown className="h-4 w-4 shrink-0 text-slate-400" />
+                <ArrowUpDown className="h-4 w-4 shrink-0 text-[#63D8E8]" />
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
                   aria-label="Sort dispatch queue"
-                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-700"
+                  className="h-10 w-full rounded-xl border border-[#263C56] bg-[#0B1F36] px-2.5 text-xs text-[#F5F8FF]"
                 >
                   <option value="sla">Sort: SLA Urgency</option>
                   <option value="priority">Sort: Priority</option>
@@ -444,8 +444,8 @@ export function CoordinatorDashboard() {
           <CardContent>
             {isIssuesLoading ? (
               <div className="space-y-3">
-                <div className="h-24 animate-pulse rounded-xl bg-slate-100" />
-                <div className="h-24 animate-pulse rounded-xl bg-slate-100" />
+                <div className="h-24 animate-pulse rounded-xl bg-[#0B1F36]" />
+                <div className="h-24 animate-pulse rounded-xl bg-[#0B1F36]" />
               </div>
             ) : issuesError ? (
               <EmptyState
@@ -471,22 +471,22 @@ export function CoordinatorDashboard() {
                   return (
                     <div
                       key={issue.id}
-                      className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 lg:flex-row lg:items-center"
+                      className="flex flex-col justify-between gap-4 rounded-xl border border-[#263C56] bg-[#0B1F36] p-4 transition-colors hover:border-[#3D8BFF]/40 lg:flex-row lg:items-center"
                     >
                       <div className="min-w-0 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700">
+                          <span className="rounded bg-[#152C48] px-2 py-0.5 font-mono text-xs font-semibold text-[#63D8E8]">
                             {issue.id}
                           </span>
                           <StatusBadge status={issue.status} />
                           <PriorityBadge priority={issue.priority} />
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${
+                            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${
                               sla.overdue
-                                ? "bg-rose-50 text-rose-700"
+                                ? "border-red-400/40 bg-red-500/15 text-red-300"
                                 : sla.approaching
-                                  ? "bg-amber-50 text-amber-700"
-                                  : "bg-slate-100 text-slate-600"
+                                  ? "border-[#E6B65C]/40 bg-[#E6B65C]/15 text-[#E6B65C]"
+                                  : "border-[#263C56] bg-[#10243D] text-[#A5B4C8]"
                             }`}
                           >
                             <Clock className="h-3 w-3" />
@@ -494,12 +494,12 @@ export function CoordinatorDashboard() {
                           </span>
                         </div>
 
-                        <h3 className="font-semibold text-slate-900">
+                        <h3 className="font-semibold text-[#F5F8FF]">
                           {issue.title}
                         </h3>
-                        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#A5B4C8]">
                           <span className="flex items-center gap-1">
-                            <MapPin className="h-3.5 w-3.5 text-[#166534]" />
+                            <MapPin className="h-3.5 w-3.5 text-[#13B8A6]" />
                             {issue.ward} • {issue.address}
                           </span>
                           <span>{CATEGORY_LABELS[issue.category]}</span>
@@ -507,12 +507,12 @@ export function CoordinatorDashboard() {
                         </p>
 
                         {topRec && issue.status !== "resolved" && (
-                          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-emerald-800">
-                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 font-medium">
-                              <Sparkles className="h-3 w-3 text-[#166534]" />
+                          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-[#63D8E8]">
+                            <span className="inline-flex items-center gap-1 rounded-md border border-[#13B8A6]/35 bg-[#13B8A6]/15 px-2 py-0.5 font-medium">
+                              <Sparkles className="h-3 w-3 text-[#63D8E8]" />
                               Recommended: {topRec.worker.name}
                             </span>
-                            <span className="text-slate-500">
+                            <span className="text-[#A5B4C8]">
                               ({topRec.reasons.join(" • ")})
                             </span>
                             {issue.assignedToId !== topRec.worker.id && (
@@ -525,16 +525,16 @@ export function CoordinatorDashboard() {
                                     topRec.worker.id
                                   )
                                 }
-                                className="font-semibold text-[#166534] hover:underline"
+                                className="font-semibold text-[#34D399] hover:underline cursor-pointer"
                               >
-                                Confirm & Assign
+                                Confirm &amp; Assign
                               </button>
                             )}
                           </div>
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto lg:shrink-0">
                         <select
                           aria-label={`Priority for ${issue.id}`}
                           value={issue.priority}
@@ -544,7 +544,7 @@ export function CoordinatorDashboard() {
                               e.target.value as IssuePriority
                             )
                           }
-                          className="h-8 rounded-lg border border-slate-300 bg-white px-2 text-xs text-slate-700"
+                          className="h-10 min-w-[105px] flex-1 rounded-lg border border-[#263C56] bg-[#10243D] px-2.5 text-xs text-[#F5F8FF] sm:h-9 sm:flex-none"
                         >
                           {Object.entries(PRIORITY_LABELS).map(([k, label]) => (
                             <option key={k} value={k}>
@@ -564,7 +564,7 @@ export function CoordinatorDashboard() {
                               assignWorker(issue.id, w.name, w.id);
                             }
                           }}
-                          className="h-8 rounded-lg border border-slate-300 bg-white px-2 text-xs text-slate-700"
+                          className="h-10 min-w-[150px] flex-1 rounded-lg border border-[#263C56] bg-[#10243D] px-2.5 text-xs text-[#F5F8FF] sm:h-9 sm:flex-none"
                         >
                           <option value="">
                             {issue.assignedToName
@@ -611,7 +611,7 @@ export function CoordinatorDashboard() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-[#166534]" />
+              <ShieldCheck className="h-5 w-5 text-[#63D8E8]" />
               Verification Workspace
             </CardTitle>
             <CardDescription>
@@ -630,24 +630,24 @@ export function CoordinatorDashboard() {
                 {pendingVerificationIssues.map((issue) => (
                   <div
                     key={issue.id}
-                    className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4"
+                    className="flex flex-col justify-between gap-3 rounded-xl border border-[#263C56] bg-[#0B1F36] p-4"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-slate-600">
+                        <span className="font-mono text-xs font-semibold text-[#63D8E8]">
                           {issue.id}
                         </span>
                         <StatusBadge status={issue.status} />
                       </div>
-                      <h3 className="font-semibold text-slate-900">
+                      <h3 className="font-semibold text-[#F5F8FF]">
                         {issue.title}
                       </h3>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[#A5B4C8]">
                         {issue.ward} • Worker:{" "}
                         {issue.assignedToName || issue.assignedTo || "—"}
                       </p>
                       {issue.aiVerification && (
-                        <p className="text-xs font-medium text-emerald-700">
+                        <p className="text-xs font-medium text-[#34D399]">
                           AI Advisory: {issue.aiVerification.recommendation} (
                           {Math.round(
                             issue.aiVerification.confidence_score * 100
@@ -694,7 +694,7 @@ export function CoordinatorDashboard() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <Flame className="h-4 w-4 text-amber-600" />
+                <Flame className="h-4 w-4 text-[#E6B65C]" />
                 Repeated Complaint Areas (Historical Clusters)
               </CardTitle>
             </CardHeader>
@@ -709,17 +709,17 @@ export function CoordinatorDashboard() {
                   {hotspots.map((h) => (
                     <div
                       key={h.id}
-                      className="rounded-xl border border-amber-200 bg-amber-50/50 p-3.5 text-xs"
+                      className="rounded-xl border border-[#E6B65C]/35 bg-[#E6B65C]/10 p-3.5 text-xs"
                     >
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-semibold text-[#F5F8FF]">
                         {h.categoryLabel}
                       </p>
-                      <p className="mt-0.5 text-slate-600">
+                      <p className="mt-0.5 text-[#A5B4C8]">
                         {h.ward} • {h.areaLabel}
                       </p>
-                      <p className="mt-1.5 font-medium text-amber-800">
+                      <p className="mt-1.5 font-medium text-[#E6B65C]">
                         {h.reportCount} reports ({h.openCount} open,{" "}
-                        {h.resolvedCount} resolved)
+                        {h.resolvedCount} completed)
                       </p>
                     </div>
                   ))}
@@ -735,7 +735,7 @@ export function CoordinatorDashboard() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Wrench className="h-5 w-5 text-[#166534]" />
+              <Wrench className="h-5 w-5 text-[#63D8E8]" />
               Registered Field Workers
             </CardTitle>
             <CardDescription>
@@ -753,38 +753,38 @@ export function CoordinatorDashboard() {
                 {workerMetrics.map((wm) => (
                   <div
                     key={wm.worker.id}
-                    className="space-y-3 rounded-xl border border-slate-200 bg-white p-4"
+                    className="space-y-3 rounded-xl border border-[#263C56] bg-[#0B1F36] p-4"
                   >
                     <div className="flex items-start justify-between">
                       <div>
-                        <h3 className="font-semibold text-slate-900">
+                        <h3 className="font-semibold text-[#F5F8FF]">
                           {wm.worker.name}
                         </h3>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[#A5B4C8]">
                           {wm.worker.ward || "Unassigned ward"}
                         </p>
                       </div>
-                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+                      <span className="rounded-full border border-[#3D8BFF]/35 bg-[#1769FF]/15 px-2.5 py-0.5 text-xs font-semibold text-[#63D8E8]">
                         {wm.assignedCount} active
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 rounded-lg bg-slate-50 p-2.5 text-center text-xs">
+                    <div className="grid grid-cols-3 gap-2 rounded-lg border border-[#263C56] bg-[#10243D] p-2.5 text-center text-xs">
                       <div>
-                        <p className="text-slate-500">Completed</p>
-                        <p className="font-bold text-emerald-700">
+                        <p className="text-[#A5B4C8]">Completed</p>
+                        <p className="font-bold text-[#34D399]">
                           {wm.completedCount}
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-500">Total</p>
-                        <p className="font-bold text-slate-900">
+                        <p className="text-[#A5B4C8]">Total</p>
+                        <p className="font-bold text-[#F5F8FF]">
                           {wm.totalHandled}
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-500">Avg Time</p>
-                        <p className="font-bold text-slate-900">
+                        <p className="text-[#A5B4C8]">Avg Time</p>
+                        <p className="font-bold text-[#63D8E8]">
                           {wm.avgResolutionHours !== null
                             ? `${wm.avgResolutionHours}h`
                             : "—"}
@@ -793,16 +793,18 @@ export function CoordinatorDashboard() {
                     </div>
 
                     {wm.recentTasks.length > 0 && (
-                      <div className="space-y-1">
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      <div className="space-y-1.5">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A5B4C8]">
                           Recent Tasks
                         </p>
                         {wm.recentTasks.map((t) => (
                           <div
                             key={t.id}
-                            className="flex items-center justify-between text-xs text-slate-600"
+                            className="flex items-center justify-between text-xs text-[#A5B4C8]"
                           >
-                            <span className="truncate pr-2">{t.title}</span>
+                            <span className="truncate pr-2 text-[#F5F8FF]">
+                              {t.title}
+                            </span>
                             <StatusBadge status={t.status} />
                           </div>
                         ))}
@@ -821,7 +823,7 @@ export function CoordinatorDashboard() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-[#166534]" />
+              <BarChart3 className="h-5 w-5 text-[#63D8E8]" />
               Ward-Level Intelligence
             </CardTitle>
             <CardDescription>
@@ -836,54 +838,118 @@ export function CoordinatorDashboard() {
                 message="Ward documents from Firestore will appear here."
               />
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      <th className="py-2.5 pr-4">Ward</th>
-                      <th className="px-3 py-2.5">Total</th>
-                      <th className="px-3 py-2.5">Open</th>
-                      <th className="px-3 py-2.5">In Progress</th>
-                      <th className="px-3 py-2.5">Resolved</th>
-                      <th className="px-3 py-2.5">Overdue</th>
-                      <th className="px-3 py-2.5">Avg Time</th>
-                      <th className="pl-3 py-2.5">Top Category</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {wardIntelligence.map((w) => (
-                      <tr key={w.ward} className="hover:bg-slate-50/70">
-                        <td className="py-3 pr-4 font-medium text-slate-900">
-                          {w.ward}
-                        </td>
-                        <td className="px-3 py-3 tabular-nums">{w.total}</td>
-                        <td className="px-3 py-3 tabular-nums text-amber-600">
-                          {w.open}
-                        </td>
-                        <td className="px-3 py-3 tabular-nums text-sky-600">
-                          {w.inProgress}
-                        </td>
-                        <td className="px-3 py-3 tabular-nums text-emerald-600">
-                          {w.resolved}
-                        </td>
-                        <td className="px-3 py-3 tabular-nums text-rose-600">
-                          {w.overdue}
-                        </td>
-                        <td className="px-3 py-3 tabular-nums text-slate-600">
-                          {w.avgResolutionHours !== null
-                            ? `${w.avgResolutionHours}h`
-                            : "—"}
-                        </td>
-                        <td className="pl-3 py-3 text-xs text-slate-600">
-                          {w.topCategory
-                            ? CATEGORY_LABELS[w.topCategory]
-                            : "—"}
-                        </td>
+              <>
+                {/* Mobile Card Layout */}
+                <div className="grid gap-3 md:hidden">
+                  {wardIntelligence.map((w) => (
+                    <div
+                      key={w.ward}
+                      className="space-y-2.5 rounded-xl border border-[#263C56] bg-[#0B1F36] p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-semibold text-[#F5F8FF]">{w.ward}</p>
+                        <span className="rounded-full border border-[#263C56] bg-[#10243D] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#63D8E8]">
+                          {w.total} total
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-4 gap-2 text-center text-xs">
+                        <div className="rounded-lg bg-[#10243D] p-2">
+                          <p className="text-[11px] text-[#A5B4C8]">Open</p>
+                          <p className="font-bold tabular-nums text-[#E6B65C]">
+                            {w.open}
+                          </p>
+                        </div>
+                        <div className="rounded-lg bg-[#10243D] p-2">
+                          <p className="text-[11px] text-[#A5B4C8]">Active</p>
+                          <p className="font-bold tabular-nums text-[#63D8E8]">
+                            {w.inProgress}
+                          </p>
+                        </div>
+                        <div className="rounded-lg bg-[#10243D] p-2">
+                          <p className="text-[11px] text-[#A5B4C8]">Done</p>
+                          <p className="font-bold tabular-nums text-[#34D399]">
+                            {w.resolved}
+                          </p>
+                        </div>
+                        <div className="rounded-lg bg-[#10243D] p-2">
+                          <p className="text-[11px] text-[#A5B4C8]">Late</p>
+                          <p className="font-bold tabular-nums text-red-400">
+                            {w.overdue}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A5B4C8]">
+                        <span>
+                          Avg Time:{" "}
+                          <strong className="text-[#F5F8FF]">
+                            {w.avgResolutionHours !== null
+                              ? `${w.avgResolutionHours}h`
+                              : "—"}
+                          </strong>
+                        </span>
+                        <span>
+                          Top:{" "}
+                          <strong className="text-[#F5F8FF]">
+                            {w.topCategory ? CATEGORY_LABELS[w.topCategory] : "—"}
+                          </strong>
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tablet / Desktop Table */}
+                <div className="hidden overflow-x-auto md:block">
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-[#263C56] text-xs font-semibold uppercase tracking-wider text-[#A5B4C8]">
+                        <th className="py-2.5 pr-4">Ward</th>
+                        <th className="px-3 py-2.5">Total</th>
+                        <th className="px-3 py-2.5">Open</th>
+                        <th className="px-3 py-2.5">In Progress</th>
+                        <th className="px-3 py-2.5">Completed</th>
+                        <th className="px-3 py-2.5">Overdue</th>
+                        <th className="px-3 py-2.5">Avg Time</th>
+                        <th className="pl-3 py-2.5">Top Category</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-[#263C56]/70">
+                      {wardIntelligence.map((w) => (
+                        <tr key={w.ward} className="hover:bg-[#152C48]/50">
+                          <td className="py-3 pr-4 font-medium text-[#F5F8FF]">
+                            {w.ward}
+                          </td>
+                          <td className="px-3 py-3 tabular-nums text-[#F5F8FF]">
+                            {w.total}
+                          </td>
+                          <td className="px-3 py-3 tabular-nums text-[#E6B65C]">
+                            {w.open}
+                          </td>
+                          <td className="px-3 py-3 tabular-nums text-[#63D8E8]">
+                            {w.inProgress}
+                          </td>
+                          <td className="px-3 py-3 tabular-nums text-[#34D399]">
+                            {w.resolved}
+                          </td>
+                          <td className="px-3 py-3 tabular-nums text-red-400">
+                            {w.overdue}
+                          </td>
+                          <td className="px-3 py-3 tabular-nums text-[#A5B4C8]">
+                            {w.avgResolutionHours !== null
+                              ? `${w.avgResolutionHours}h`
+                              : "—"}
+                          </td>
+                          <td className="pl-3 py-3 text-xs text-[#A5B4C8]">
+                            {w.topCategory
+                              ? CATEGORY_LABELS[w.topCategory]
+                              : "—"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </CardContent>
         </Card>
@@ -910,7 +976,7 @@ export function CoordinatorDashboard() {
           {slaConfigs.map((cfg) => (
             <div
               key={cfg.id}
-              className="flex items-center justify-between rounded-lg border border-slate-200 p-3"
+              className="flex items-center justify-between rounded-xl border border-[#263C56] bg-[#0B1F36] p-3"
             >
               <PriorityBadge priority={cfg.priority} />
               <div className="flex items-center gap-2">
@@ -926,9 +992,9 @@ export function CoordinatorDashboard() {
                     }
                   }}
                   aria-label={`SLA hours for ${cfg.priority}`}
-                  className="h-8 w-20 rounded-lg border border-slate-300 px-2 text-sm text-slate-900"
+                  className="h-9 w-20 rounded-lg border border-[#263C56] bg-[#10243D] px-2 text-sm text-[#F5F8FF]"
                 />
-                <span className="text-xs text-slate-500">hours</span>
+                <span className="text-xs text-[#A5B4C8]">hours</span>
               </div>
             </div>
           ))}

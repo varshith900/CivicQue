@@ -36,28 +36,32 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040B16]/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
+      onClick={onClose}
     >
-      <div className="relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+      <div
+        className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#263C56] bg-[#10243D] p-5 text-[#F5F8FF] shadow-[var(--shadow-elevated)] sm:p-6"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2
               id="modal-title"
-              className="text-lg font-semibold text-slate-900"
+              className="text-lg font-semibold text-[#F5F8FF]"
             >
               {title}
             </h2>
             {description && (
-              <p className="mt-1 text-sm text-slate-500">{description}</p>
+              <p className="mt-1 text-sm text-[#A5B4C8]">{description}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors cursor-pointer"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#A5B4C8] transition-colors hover:bg-[#152C48] hover:text-[#F5F8FF] cursor-pointer"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />

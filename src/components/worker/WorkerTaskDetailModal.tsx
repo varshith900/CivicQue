@@ -127,21 +127,21 @@ export function WorkerTaskDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#040B16]/75 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="worker-task-title"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-xl sm:rounded-2xl"
+        className="relative flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-[#263C56] bg-[#10243D] text-[#F5F8FF] shadow-[var(--shadow-elevated)] sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 bg-slate-50/80 px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[#263C56] bg-[#0B1F36] px-5 py-4">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded bg-slate-200/80 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700">
+              <span className="rounded bg-[#152C48] px-2 py-0.5 font-mono text-xs font-semibold text-[#63D8E8]">
                 {task.id}
               </span>
               <StatusBadge status={task.status} />
@@ -149,11 +149,11 @@ export function WorkerTaskDetailModal({
             </div>
             <h2
               id="worker-task-title"
-              className="text-lg font-bold text-slate-900"
+              className="text-lg font-bold text-[#F5F8FF]"
             >
               {task.title}
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#A5B4C8]">
               {CATEGORY_LABELS[task.category]} • {task.ward}
             </p>
           </div>
@@ -161,20 +161,20 @@ export function WorkerTaskDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close task details"
-            className="rounded-lg p-2 text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#A5B4C8] hover:bg-[#152C48] hover:text-[#F5F8FF] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 space-y-5 overflow-y-auto p-5">
+        <div className="flex-1 space-y-5 overflow-y-auto p-4 pb-safe sm:p-5">
           {hasConflict && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <div className="flex items-start gap-2.5 rounded-xl border border-[#E6B65C]/40 bg-[#E6B65C]/15 p-3.5 text-xs text-[#E6B65C]">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E6B65C]" />
               <div>
                 <p className="font-semibold">Server Update Detected</p>
-                <p className="mt-0.5">
+                <p className="mt-0.5 text-[#F5F8FF]/90">
                   This task was updated on the server since your local draft was
                   saved. Please review the current status before submitting.
                 </p>
@@ -183,8 +183,8 @@ export function WorkerTaskDetailModal({
           )}
 
           {task.rejectionReason && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-900">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+            <div className="flex items-start gap-2.5 rounded-xl border border-red-400/40 bg-red-500/15 p-3.5 text-xs text-red-200">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
               <div>
                 <p className="font-semibold">Coordinator Rejection Reason</p>
                 <p className="mt-0.5">{task.rejectionReason}</p>
@@ -194,23 +194,23 @@ export function WorkerTaskDetailModal({
 
           {/* Description & Location */}
           <div className="space-y-3">
-            <p className="text-sm leading-relaxed text-slate-700">
+            <p className="text-sm leading-relaxed text-[#A5B4C8]">
               {task.description}
             </p>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs text-slate-600 space-y-2">
+            <div className="space-y-2 rounded-xl border border-[#263C56] bg-[#0B1F36] p-3.5 text-xs text-[#A5B4C8]">
               <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#166534]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#13B8A6]" />
                 <div>
-                  <p className="font-semibold text-slate-800">{task.ward}</p>
+                  <p className="font-semibold text-[#F5F8FF]">{task.ward}</p>
                   <p>{task.address}</p>
                   {hasCoords && (
-                    <p className="font-mono text-[11px] text-slate-500">
+                    <p className="font-mono text-[11px] text-[#63D8E8]">
                       {task.latitude.toFixed(5)}, {task.longitude.toFixed(5)}
                     </p>
                   )}
                 </div>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#263C56] pt-2">
                 <span>Assigned: {formatDateTime(task.assignedAt)}</span>
                 <span>SLA: {formatDateTime(task.slaDeadline)}</span>
               </div>
@@ -219,7 +219,7 @@ export function WorkerTaskDetailModal({
                   href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-[#166534] hover:bg-emerald-100"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[#13B8A6]/40 bg-[#13B8A6]/15 px-3 py-2 text-xs font-semibold text-[#63D8E8] hover:bg-[#13B8A6]/25"
                 >
                   <Navigation className="h-3.5 w-3.5" />
                   Open Directions in Maps
@@ -232,10 +232,10 @@ export function WorkerTaskDetailModal({
           {/* Before Photo */}
           {task.beforePhotoUrl && (
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#A5B4C8]">
                 Reported Photo (Before)
               </p>
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+              <div className="overflow-hidden rounded-xl border border-[#263C56] bg-[#0B1F36]">
                 <IssueImage
                   src={task.beforePhotoUrl}
                   alt={task.title}
@@ -247,13 +247,13 @@ export function WorkerTaskDetailModal({
 
           {/* Start Work Action */}
           {canStart && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
-              <p className="text-xs text-slate-700">
+            <div className="rounded-xl border border-[#3D8BFF]/40 bg-[#1769FF]/15 p-4">
+              <p className="text-xs text-[#F5F8FF]">
                 Ready to begin cleanup at this location?
               </p>
               <Button
                 variant="primary"
-                className="mt-3 w-full"
+                className="mt-3 min-h-[44px] w-full"
                 disabled={isOffline}
                 onClick={() => onStartWork(task.id)}
                 leftIcon={<Play className="h-4 w-4" />}
@@ -265,16 +265,16 @@ export function WorkerTaskDetailModal({
 
           {/* Execution & Proof Submission */}
           {canSubmitProof && (
-            <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-              <h3 className="text-sm font-semibold text-slate-900">
-                Completion Checklist & Proof
+            <div className="space-y-4 rounded-xl border border-[#263C56] bg-[#0B1F36] p-4">
+              <h3 className="text-sm font-semibold text-[#F5F8FF]">
+                Completion Checklist &amp; Proof
               </h3>
 
               <div className="space-y-2">
                 {CHECKLIST_ITEMS.map((item) => (
                   <label
                     key={item.id}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-white p-2.5 text-xs text-slate-700"
+                    className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-[#263C56] bg-[#10243D] p-3 text-xs text-[#F5F8FF]"
                   >
                     <input
                       type="checkbox"
@@ -285,7 +285,7 @@ export function WorkerTaskDetailModal({
                           [item.id]: e.target.checked,
                         }))
                       }
-                      className="h-4 w-4 rounded border-slate-300 text-[#166534] focus:ring-[#166534]"
+                      className="h-4 w-4 rounded border-[#263C56] bg-[#0B1F36] accent-[#13B8A6]"
                     />
                     <span>{item.label}</span>
                   </label>
@@ -295,7 +295,7 @@ export function WorkerTaskDetailModal({
               <div className="space-y-1.5">
                 <label
                   htmlFor="worker-completion-notes"
-                  className="block text-xs font-medium text-slate-700"
+                  className="block text-xs font-medium text-[#F5F8FF]"
                 >
                   Completion Notes (saved locally until submitted)
                 </label>
@@ -305,18 +305,18 @@ export function WorkerTaskDetailModal({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Describe the cleanup performed..."
-                  className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#166534]"
+                  className="w-full rounded-xl border border-[#263C56] bg-[#10243D] p-2.5 text-sm text-[#F5F8FF] placeholder:text-[#A5B4C8]/65 focus:border-[#3D8BFF] focus:outline-none focus:ring-2 focus:ring-[#3D8BFF]/25"
                 />
                 <div className="flex items-center justify-between">
                   <button
                     type="button"
                     onClick={handleSaveDraft}
-                    className="text-xs font-medium text-[#166534] hover:underline"
+                    className="text-xs font-medium text-[#63D8E8] hover:underline cursor-pointer"
                   >
                     Save Draft Locally
                   </button>
                   {draftSavedAt && (
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-[#A5B4C8]">
                       Saved locally at {formatDateTime(draftSavedAt)}
                     </span>
                   )}
@@ -324,8 +324,8 @@ export function WorkerTaskDetailModal({
               </div>
 
               <div className="space-y-2">
-                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-white px-4 py-3 text-xs font-medium text-slate-700 hover:border-[#166534]">
-                  <Camera className="h-4 w-4 text-[#166534]" />
+                <label className="flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#263C56] bg-[#10243D] px-4 py-3 text-xs font-medium text-[#F5F8FF] hover:border-[#63D8E8]">
+                  <Camera className="h-4 w-4 text-[#63D8E8]" />
                   <span>
                     {isUploading
                       ? `Uploading (${uploadProgress}%)...`
@@ -343,10 +343,10 @@ export function WorkerTaskDetailModal({
                   />
                 </label>
                 {uploadError && (
-                  <p className="text-xs text-rose-600">{uploadError}</p>
+                  <p className="text-xs text-red-400">{uploadError}</p>
                 )}
                 {resolvedPhoto && (
-                  <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+                  <div className="overflow-hidden rounded-xl border border-[#263C56] bg-[#10243D]">
                     <IssueImage
                       src={resolvedPhoto}
                       alt="After cleanup preview"
@@ -357,8 +357,8 @@ export function WorkerTaskDetailModal({
               </div>
 
               <Button
-                variant="primary"
-                className="w-full"
+                variant="secondary"
+                className="min-h-[46px] w-full"
                 disabled={!resolvedPhoto || isUploading || isOffline}
                 onClick={handleSubmit}
                 leftIcon={<Send className="h-4 w-4" />}
@@ -371,19 +371,19 @@ export function WorkerTaskDetailModal({
           )}
 
           {isLocked && (
-            <div className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+            <div className="flex items-center gap-2.5 rounded-xl border border-[#16A67A]/40 bg-[#16A67A]/15 p-3.5 text-xs text-[#34D399]">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A67A]" />
               <span>
                 {task.status === "pending_verification"
                   ? "Completion evidence submitted. Awaiting coordinator verification."
-                  : "This task has been verified and resolved."}
+                  : "This task has been verified and completed."}
               </span>
             </div>
           )}
 
           {/* Activity Timeline */}
           <div className="space-y-2.5">
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-[#F5F8FF]">
               Activity History
             </h3>
             {sortedHistory.length === 0 ? (
@@ -392,20 +392,20 @@ export function WorkerTaskDetailModal({
                 message="Task events will appear here."
               />
             ) : (
-              <ol className="relative space-y-3 border-l border-slate-200 pl-5">
+              <ol className="relative space-y-3 border-l border-[#263C56] pl-5">
                 {sortedHistory.map((ev) => (
                   <li key={ev.id} className="relative">
-                    <span className="absolute -left-[25px] top-1 h-3 w-3 rounded-full border-2 border-white bg-[#166534]" />
+                    <span className="absolute -left-[25px] top-1 h-3 w-3 rounded-full border-2 border-[#10243D] bg-[#13B8A6]" />
                     <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="text-xs font-medium text-slate-900">
+                      <p className="text-xs font-medium text-[#F5F8FF]">
                         {ev.action}
                       </p>
-                      <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                      <span className="flex items-center gap-1 text-[11px] text-[#A5B4C8]">
                         <Clock className="h-3 w-3" />
                         {formatDateTime(ev.timestamp)}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500">By {ev.actor}</p>
+                    <p className="text-[11px] text-[#A5B4C8]">By {ev.actor}</p>
                   </li>
                 ))}
               </ol>

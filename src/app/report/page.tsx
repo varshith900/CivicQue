@@ -11,7 +11,7 @@ export default function ReportPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] text-sm text-slate-500">
+        <div className="flex min-h-screen items-center justify-center bg-[#071426] text-sm text-[#A5B4C8]">
           Loading report form...
         </div>
       }

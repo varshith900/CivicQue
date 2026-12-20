@@ -18,7 +18,7 @@ const LocationPickerMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-56 w-full animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
+      <div className="h-56 w-full animate-pulse rounded-xl border border-[#263C56] bg-[#0B1F36]" />
     ),
   }
 );
@@ -179,12 +179,12 @@ export default function ReportIssuePage() {
         title:
           title.trim() ||
           `${CATEGORY_LABELS[category]} near ${
-            landmark.trim() || address.trim() || ward
+            landmark.trim() || address.trim() || effectiveWard
           }`,
         description: description.trim(),
         category,
-        ward,
-        address: address.trim() || landmark.trim() || ward,
+        ward: effectiveWard,
+        address: address.trim() || landmark.trim() || effectiveWard,
         landmark: landmark.trim() || undefined,
         latitude: resolvedCoords?.lat ?? 0,
         longitude: resolvedCoords?.lng ?? 0,
@@ -237,7 +237,6 @@ export default function ReportIssuePage() {
       return;
     }
 
-    // Check for nearby duplicate open issues (~100m) if coordinates are available
     if (resolvedCoords && nearbyDuplicates.length === 0) {
       const toRad = (d: number) => (d * Math.PI) / 180;
       const matches: NearbyIssue[] = issues
@@ -301,29 +300,29 @@ export default function ReportIssuePage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
+    <div className="flex min-h-screen flex-col bg-[#071426] text-[#F5F8FF]">
       <Navbar />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 pb-safe sm:px-6">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-[#F5F8FF] sm:text-3xl">
             Report a Sanitation Issue
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#A5B4C8]">
             Help keep your neighbourhood clean by submitting a photo, location,
             and description.
           </p>
         </div>
 
         {nearbyDuplicates.length > 0 && (
-          <Card className="mb-6 border-amber-300 bg-amber-50/70">
+          <Card className="mb-6 border-[#E6B65C]/45 bg-[#E6B65C]/10">
             <CardHeader>
               <div className="flex items-start gap-3">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#E6B65C]" />
                 <div>
-                  <CardTitle className="text-base text-amber-950">
+                  <CardTitle className="text-base text-[#F5F8FF]">
                     Nearby Open Report Found
                   </CardTitle>
-                  <CardDescription className="text-amber-900">
+                  <CardDescription className="text-[#E6B65C]">
                     Someone has already reported this issue. Would you like to
                     support the existing report?
                   </CardDescription>
@@ -334,16 +333,16 @@ export default function ReportIssuePage() {
               {nearbyDuplicates.map((dup) => (
                 <div
                   key={dup.id}
-                  className="flex flex-col justify-between gap-3 rounded-lg border border-amber-200 bg-white p-3 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-3 rounded-xl border border-[#263C56] bg-[#10243D] p-3.5 sm:flex-row sm:items-center"
                 >
                   <div className="space-y-1">
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="text-sm font-semibold text-[#F5F8FF]">
                       {dup.title}
                     </p>
-                    <p className="text-xs text-slate-600 line-clamp-2">
+                    <p className="line-clamp-2 text-xs text-[#A5B4C8]">
                       {dup.description}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#63D8E8]">
                       {Math.round(dup.distance_meters)}m away •{" "}
                       {dup.upvotes_count} upvotes • Status:{" "}
                       {dup.status.replace("_", " ")}
@@ -390,13 +389,13 @@ export default function ReportIssuePage() {
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Category */}
               <div className="space-y-1.5">
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-[#F5F8FF]">
                   Issue Category
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as IssueCategory)}
-                  className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#166534] focus:outline-none focus:ring-2 focus:ring-[#166534]/20"
+                  className="h-11 w-full rounded-xl border border-[#263C56] bg-[#0B1F36] px-3 text-sm text-[#F5F8FF] focus:border-[#3D8BFF] focus:outline-none focus:ring-2 focus:ring-[#3D8BFF]/25"
                 >
                   {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
                     <option key={key} value={key}>
@@ -408,12 +407,12 @@ export default function ReportIssuePage() {
 
               {/* Photo Upload & Mobile Camera Capture */}
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-[#F5F8FF]">
                   Issue Photo (JPEG, PNG, or WebP, max 5 MB)
                 </label>
-                <div className="flex flex-wrap gap-3">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-                    <Upload className="h-4 w-4 text-[#166534]" />
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
+                  <label className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#263C56] bg-[#0B1F36] px-4 py-2 text-sm font-medium text-[#F5F8FF] hover:border-[#3D8BFF]/50 hover:bg-[#152C48] sm:justify-start">
+                    <Upload className="h-4 w-4 text-[#63D8E8]" />
                     Upload Photo
                     <input
                       type="file"
@@ -422,8 +421,8 @@ export default function ReportIssuePage() {
                       className="hidden"
                     />
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-                    <Camera className="h-4 w-4 text-[#166534]" />
+                  <label className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#263C56] bg-[#0B1F36] px-4 py-2 text-sm font-medium text-[#F5F8FF] hover:border-[#13B8A6]/50 hover:bg-[#152C48] sm:justify-start">
+                    <Camera className="h-4 w-4 text-[#13B8A6]" />
                     Take Photo
                     <input
                       type="file"
@@ -436,7 +435,7 @@ export default function ReportIssuePage() {
                 </div>
 
                 {photoPreview && (
-                  <div className="mt-2 overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+                  <div className="mt-2 overflow-hidden rounded-xl border border-[#263C56] bg-[#0B1F36]">
                     <img
                       src={photoPreview}
                       alt="Issue preview"
@@ -447,13 +446,13 @@ export default function ReportIssuePage() {
 
                 {uploading && (
                   <div className="space-y-1">
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#0B1F36]">
                       <div
-                        className="h-full bg-[#166534] transition-all"
+                        className="h-full bg-gradient-to-r from-[#1769FF] to-[#13B8A6] transition-all"
                         style={{ width: `${uploadProgress}%` }}
                       />
                     </div>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#A5B4C8]">
                       Uploading photo... {uploadProgress}%
                     </p>
                   </div>
@@ -479,13 +478,13 @@ export default function ReportIssuePage() {
 
               {/* Ward */}
               <div className="space-y-1.5">
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-[#F5F8FF]">
                   Ward
                 </label>
                 <select
                   value={effectiveWard}
                   onChange={(e) => setWard(e.target.value)}
-                  className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#166534] focus:outline-none focus:ring-2 focus:ring-[#166534]/20"
+                  className="h-11 w-full rounded-xl border border-[#263C56] bg-[#0B1F36] px-3 text-sm text-[#F5F8FF] focus:border-[#3D8BFF] focus:outline-none focus:ring-2 focus:ring-[#3D8BFF]/25"
                 >
                   {wards.map((w) => (
                     <option key={w} value={w}>
@@ -496,13 +495,13 @@ export default function ReportIssuePage() {
               </div>
 
               {/* Geolocation */}
-              <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+              <div className="space-y-3 rounded-xl border border-[#263C56] bg-[#0B1F36] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-sm font-medium text-slate-800">
+                    <p className="text-sm font-medium text-[#F5F8FF]">
                       GPS Location
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#A5B4C8]">
                       Capture your exact coordinates or enter them manually.
                     </p>
                   </div>
@@ -519,7 +518,7 @@ export default function ReportIssuePage() {
                 </div>
 
                 {coords && (
-                  <div className="flex items-center gap-2 text-xs font-medium text-green-700">
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#34D399]">
                     <CheckCircle2 className="h-4 w-4" />
                     <span>
                       Selected: {coords.lat}, {coords.lng}
@@ -528,10 +527,10 @@ export default function ReportIssuePage() {
                 )}
 
                 {locationError && (
-                  <p className="text-xs text-amber-700">{locationError}</p>
+                  <p className="text-xs text-[#E6B65C]">{locationError}</p>
                 )}
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <Input
                     label="Latitude"
                     type="number"
@@ -557,7 +556,7 @@ export default function ReportIssuePage() {
                 </div>
 
                 <div className="space-y-1.5 pt-1">
-                  <p className="text-xs font-medium text-slate-600">
+                  <p className="text-xs font-medium text-[#A5B4C8]">
                     Or click on the map to pin the exact spot:
                   </p>
                   <LocationPickerMap
@@ -596,7 +595,7 @@ export default function ReportIssuePage() {
               {!showReview ? (
                 <Button
                   type="button"
-                  className="w-full"
+                  className="min-h-[46px] w-full"
                   disabled={submitting || uploading}
                   onClick={() => {
                     if (!description.trim()) {
@@ -613,45 +612,45 @@ export default function ReportIssuePage() {
                   Review Report Before Submitting
                 </Button>
               ) : (
-                <div className="space-y-4 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
+                <div className="space-y-4 rounded-xl border border-[#13B8A6]/40 bg-[#0B1F36] p-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-emerald-950">
+                    <h3 className="text-sm font-semibold text-[#63D8E8]">
                       Final Review
                     </h3>
                     <button
                       type="button"
                       onClick={() => setShowReview(false)}
-                      className="text-xs font-medium text-[#166534] hover:underline"
+                      className="text-xs font-medium text-[#63D8E8] hover:underline cursor-pointer"
                     >
                       Edit Details
                     </button>
                   </div>
-                  <dl className="grid gap-2 text-xs text-slate-700 sm:grid-cols-2">
+                  <dl className="grid gap-2 text-xs text-[#A5B4C8] sm:grid-cols-2">
                     <div>
-                      <dt className="font-medium text-slate-500">Category</dt>
-                      <dd className="font-semibold text-slate-900">
+                      <dt className="font-medium text-[#A5B4C8]">Category</dt>
+                      <dd className="font-semibold text-[#F5F8FF]">
                         {CATEGORY_LABELS[category]}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-slate-500">Ward</dt>
-                      <dd className="font-semibold text-slate-900">
+                      <dt className="font-medium text-[#A5B4C8]">Ward</dt>
+                      <dd className="font-semibold text-[#F5F8FF]">
                         {effectiveWard || "Not selected"}
                       </dd>
                     </div>
                     <div className="sm:col-span-2">
-                      <dt className="font-medium text-slate-500">Title</dt>
-                      <dd className="font-semibold text-slate-900">
+                      <dt className="font-medium text-[#A5B4C8]">Title</dt>
+                      <dd className="font-semibold text-[#F5F8FF]">
                         {title.trim() || CATEGORY_LABELS[category]}
                       </dd>
                     </div>
                     <div className="sm:col-span-2">
-                      <dt className="font-medium text-slate-500">Description</dt>
-                      <dd className="text-slate-800">{description}</dd>
+                      <dt className="font-medium text-[#A5B4C8]">Description</dt>
+                      <dd className="text-[#F5F8FF]">{description}</dd>
                     </div>
                     <div className="sm:col-span-2">
-                      <dt className="font-medium text-slate-500">Location</dt>
-                      <dd className="text-slate-800">
+                      <dt className="font-medium text-[#A5B4C8]">Location</dt>
+                      <dd className="text-[#F5F8FF]">
                         {address || landmark || "Coordinates / Map pin"}
                         {coords
                           ? ` (${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)})`
@@ -659,11 +658,11 @@ export default function ReportIssuePage() {
                       </dd>
                     </div>
                   </dl>
-                  <div className="flex gap-2">
+                  <div className="flex flex-col gap-2 sm:flex-row">
                     <Button
                       type="button"
                       variant="outline"
-                      className="flex-1"
+                      className="min-h-[44px] flex-1"
                       onClick={() => setShowReview(false)}
                       disabled={submitting || uploading}
                     >
@@ -671,7 +670,7 @@ export default function ReportIssuePage() {
                     </Button>
                     <Button
                       type="submit"
-                      className="flex-1"
+                      className="min-h-[44px] flex-1"
                       disabled={submitting || uploading}
                     >
                       <Send className="mr-2 h-4 w-4" />

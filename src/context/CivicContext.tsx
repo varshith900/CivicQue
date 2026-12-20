@@ -56,9 +56,22 @@ export interface CurrentUserProfile {
   id: string;
   fullName: string;
   email: string;
+  phone?: string;
   role: UserRole;
   wardId: string | null;
   wardName: string | null;
+  address?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+}
+
+export interface UserProfileUpdateInput {
+  fullName?: string;
+  phone?: string;
+  wardName?: string;
+  address?: string;
+  latitude?: number | null;
+  longitude?: number | null;
 }
 
 interface CivicContextValue {
@@ -102,6 +115,7 @@ interface CivicContextValue {
     afterPhotoUrl: string,
     completionNote: string
   ) => void;
+  updateUserProfile: (updates: UserProfileUpdateInput) => Promise<void>;
 }
 
 const CivicContext = createContext<CivicContextValue | undefined>(undefined);
@@ -164,6 +178,10 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
         let userRole: UserRole = "resident";
         let fullName = user.displayName || user.email || user.phoneNumber || "Citizen";
         let wardName: string | null = null;
+        let phone = user.phoneNumber || "";
+        let address = "";
+        let latitude: number | null = null;
+        let longitude: number | null = null;
 
         try {
           const snap = await getDoc(doc(db, "users", user.uid));
@@ -172,6 +190,10 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
             userRole = (data.role as UserRole) ?? "resident";
             fullName = data.fullName || fullName;
             wardName = data.ward || null;
+            phone = data.phone || phone;
+            address = data.address || "";
+            latitude = typeof data.latitude === "number" ? data.latitude : null;
+            longitude = typeof data.longitude === "number" ? data.longitude : null;
           }
         } catch {
           // Fallback to localStorage if Firestore read fails
@@ -183,6 +205,10 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
                 userRole = parsed.role || "resident";
                 fullName = parsed.fullName || fullName;
                 wardName = parsed.ward || null;
+                phone = parsed.phone || phone;
+                address = parsed.address || "";
+                latitude = typeof parsed.latitude === "number" ? parsed.latitude : null;
+                longitude = typeof parsed.longitude === "number" ? parsed.longitude : null;
               }
             }
           } catch {
@@ -195,9 +221,13 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
           id: user.uid,
           fullName,
           email: user.email || "",
+          phone,
           role: userRole,
           wardId: wardName,
           wardName,
+          address,
+          latitude,
+          longitude,
         });
         setIsAuthLoading(false);
       });
@@ -1065,6 +1095,74 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
     ]
   );
 
+  const updateUserProfile = useCallback(
+    async (updates: UserProfileUpdateInput) => {
+      if (!currentUser?.id) return;
+      const db = getFirebaseDb();
+      const payload: Record<string, unknown> = {
+        updatedAt: new Date().toISOString(),
+      };
+      if (updates.fullName !== undefined) payload.fullName = updates.fullName.trim();
+      if (updates.phone !== undefined) payload.phone = updates.phone.trim();
+      if (updates.wardName !== undefined) payload.ward = updates.wardName.trim() || null;
+      if (updates.address !== undefined) payload.address = updates.address.trim();
+      if (updates.latitude !== undefined) payload.latitude = updates.latitude;
+      if (updates.longitude !== undefined) payload.longitude = updates.longitude;
+
+      await setDoc(doc(db, "users", currentUser.id), payload, { merge: true });
+
+      const nextUser: CurrentUserProfile = {
+        ...currentUser,
+        fullName:
+          updates.fullName !== undefined
+            ? updates.fullName.trim() || currentUser.fullName
+            : currentUser.fullName,
+        phone: updates.phone !== undefined ? updates.phone.trim() : currentUser.phone,
+        wardName:
+          updates.wardName !== undefined
+            ? updates.wardName.trim() || null
+            : currentUser.wardName,
+        wardId:
+          updates.wardName !== undefined
+            ? updates.wardName.trim() || null
+            : currentUser.wardId,
+        address:
+          updates.address !== undefined ? updates.address.trim() : currentUser.address,
+        latitude:
+          updates.latitude !== undefined ? updates.latitude : currentUser.latitude,
+        longitude:
+          updates.longitude !== undefined ? updates.longitude : currentUser.longitude,
+      };
+      setCurrentUser(nextUser);
+
+      try {
+        window.localStorage.setItem(
+          "civicque_active_user",
+          JSON.stringify({
+            uid: nextUser.id,
+            fullName: nextUser.fullName,
+            email: nextUser.email,
+            phone: nextUser.phone,
+            role: nextUser.role,
+            ward: nextUser.wardName,
+            address: nextUser.address,
+            latitude: nextUser.latitude,
+            longitude: nextUser.longitude,
+          })
+        );
+      } catch {
+        // ignore storage errors
+      }
+
+      addToast({
+        title: "Profile updated",
+        description: "Your account and location details have been saved.",
+        variant: "success",
+      });
+    },
+    [currentUser, addToast]
+  );
+
   return (
     <CivicContext.Provider
       value={{
@@ -1095,6 +1193,7 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
         markNotificationRead,
         markAllNotificationsRead,
         submitCompletionProof,
+        updateUserProfile,
       }}
     >
       {children}

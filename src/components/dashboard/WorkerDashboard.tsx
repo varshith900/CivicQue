@@ -6,9 +6,7 @@ import dynamic from "next/dynamic";
 import {
   AlertTriangle,
   Calendar,
-  CheckCircle2,
   ClipboardList,
-  Clock,
   ExternalLink,
   History,
   MapPin,
@@ -44,7 +42,7 @@ const SanitationMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-72 w-full animate-pulse rounded-xl border border-slate-200 bg-slate-100" />
+      <div className="h-72 w-full animate-pulse rounded-xl border border-[#263C56] bg-[#0B1F36]" />
     ),
   }
 );
@@ -207,8 +205,8 @@ export function WorkerDashboard() {
   if (isAuthLoading) {
     return (
       <div className="space-y-4">
-        <div className="h-28 animate-pulse rounded-2xl bg-slate-100" />
-        <div className="h-48 animate-pulse rounded-2xl bg-slate-100" />
+        <div className="h-28 animate-pulse rounded-2xl bg-[#10243D]" />
+        <div className="h-48 animate-pulse rounded-2xl bg-[#10243D]" />
       </div>
     );
   }
@@ -217,10 +215,10 @@ export function WorkerDashboard() {
     return (
       <Card>
         <CardContent className="flex flex-col items-center justify-center gap-3 p-10 text-center">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-[#F5F8FF]">
             Sign in required
           </h2>
-          <p className="max-w-md text-sm text-slate-600">
+          <p className="max-w-md text-sm text-[#A5B4C8]">
             Please sign in with your CivicQue Field Worker account to view your
             assigned tasks.
           </p>
@@ -246,21 +244,22 @@ export function WorkerDashboard() {
   return (
     <div className="space-y-5 pb-8">
       {/* Mobile-First Welcome Header */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-5 text-white shadow-sm sm:flex-row sm:items-center">
+      <div className="civic-preserve-dark relative flex flex-col justify-between gap-4 overflow-hidden rounded-2xl border border-[#263C56] bg-gradient-to-r from-[#0B1F36] via-[#10243D] to-[#0D2B3D] p-5 text-[#F5F8FF] shadow-[var(--shadow-elevated)] sm:flex-row sm:items-center">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#E6B65C] via-[#13B8A6] to-[#16A67A]" />
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+            <span className="inline-flex items-center rounded-full border border-[#E6B65C]/40 bg-[#E6B65C]/15 px-2.5 py-0.5 text-xs font-medium text-[#E6B65C]">
               Field Operations
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-200">
-              <MapPin className="h-3 w-3 text-emerald-400" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#263C56] bg-[#0B1F36] px-2.5 py-0.5 text-xs text-[#F5F8FF]">
+              <MapPin className="h-3 w-3 text-[#13B8A6]" />
               {workerWard}
             </span>
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                 isOffline
-                  ? "bg-amber-500/20 text-amber-300"
-                  : "bg-emerald-500/15 text-emerald-300"
+                  ? "border-[#E6B65C]/40 bg-[#E6B65C]/15 text-[#E6B65C]"
+                  : "border-[#16A67A]/40 bg-[#16A67A]/15 text-[#34D399]"
               }`}
             >
               {isOffline ? (
@@ -274,10 +273,10 @@ export function WorkerDashboard() {
               )}
             </span>
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+          <h1 className="text-xl font-bold tracking-tight text-[#F5F8FF] sm:text-2xl">
             Hello, {workerName.split(/\s+/)[0]}
           </h1>
-          <p className="text-xs text-slate-300 sm:text-sm">
+          <p className="text-xs text-[#A5B4C8] sm:text-sm">
             {metrics.assignedCount + metrics.inProgressCount} active task(s) •{" "}
             {metrics.completedTodayCount} completed today
           </p>
@@ -299,23 +298,23 @@ export function WorkerDashboard() {
       {/* Summary Grid */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Card>
-          <CardContent className="p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <CardContent className="p-4 pt-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A5B4C8]">
               Assigned
             </p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">
+            <p className="mt-1 text-2xl font-bold tabular-nums text-purple-300">
               {metrics.assignedCount}
             </p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <CardContent className="p-4 pt-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A5B4C8]">
               Urgent
             </p>
             <p
               className={`mt-1 text-2xl font-bold tabular-nums ${
-                metrics.urgentCount > 0 ? "text-rose-600" : "text-slate-900"
+                metrics.urgentCount > 0 ? "text-red-400" : "text-[#F5F8FF]"
               }`}
             >
               {metrics.urgentCount}
@@ -323,21 +322,21 @@ export function WorkerDashboard() {
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <CardContent className="p-4 pt-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A5B4C8]">
               In Progress
             </p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-sky-600">
+            <p className="mt-1 text-2xl font-bold tabular-nums text-[#63D8E8]">
               {metrics.inProgressCount}
             </p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <CardContent className="p-4 pt-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A5B4C8]">
               Completed (7d)
             </p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-emerald-600">
+            <p className="mt-1 text-2xl font-bold tabular-nums text-[#34D399]">
               {metrics.completedThisWeekCount}
             </p>
           </CardContent>
@@ -346,7 +345,7 @@ export function WorkerDashboard() {
 
       {/* Navigation Tabs */}
       <div
-        className="grid grid-cols-3 gap-2 rounded-xl border border-slate-200 bg-white p-1.5"
+        className="grid grid-cols-3 gap-2 rounded-2xl border border-[#263C56] bg-[#0B1F36] p-1.5"
         role="tablist"
         aria-label="Worker workspace sections"
       >
@@ -355,10 +354,10 @@ export function WorkerDashboard() {
           role="tab"
           aria-selected={activeTab === "tasks"}
           onClick={() => setActiveTab("tasks")}
-          className={`flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
             activeTab === "tasks"
-              ? "bg-[#166534] text-white"
-              : "text-slate-600 hover:bg-slate-50"
+              ? "bg-gradient-to-r from-[#1769FF] to-[#13B8A6] text-[#F5F8FF]"
+              : "text-[#A5B4C8] hover:bg-[#152C48] hover:text-[#F5F8FF]"
           }`}
         >
           <ClipboardList className="h-4 w-4" />
@@ -369,10 +368,10 @@ export function WorkerDashboard() {
           role="tab"
           aria-selected={activeTab === "map"}
           onClick={() => setActiveTab("map")}
-          className={`flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
             activeTab === "map"
-              ? "bg-[#166534] text-white"
-              : "text-slate-600 hover:bg-slate-50"
+              ? "bg-gradient-to-r from-[#1769FF] to-[#13B8A6] text-[#F5F8FF]"
+              : "text-[#A5B4C8] hover:bg-[#152C48] hover:text-[#F5F8FF]"
           }`}
         >
           <MapPin className="h-4 w-4" />
@@ -383,10 +382,10 @@ export function WorkerDashboard() {
           role="tab"
           aria-selected={activeTab === "history"}
           onClick={() => setActiveTab("history")}
-          className={`flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
             activeTab === "history"
-              ? "bg-[#166534] text-white"
-              : "text-slate-600 hover:bg-slate-50"
+              ? "bg-gradient-to-r from-[#1769FF] to-[#13B8A6] text-[#F5F8FF]"
+              : "text-[#A5B4C8] hover:bg-[#152C48] hover:text-[#F5F8FF]"
           }`}
         >
           <History className="h-4 w-4" />
@@ -397,7 +396,7 @@ export function WorkerDashboard() {
       {/* Tab 1: My Tasks */}
       {activeTab === "tasks" && (
         <div className="space-y-4">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {filterTabs.map((tab) => {
               const active = taskFilter === tab.id;
               return (
@@ -405,10 +404,10 @@ export function WorkerDashboard() {
                   key={tab.id}
                   type="button"
                   onClick={() => setTaskFilter(tab.id)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#166534] text-white"
-                      : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                      ? "bg-gradient-to-r from-[#1769FF] to-[#13B8A6] text-[#F5F8FF]"
+                      : "border border-[#263C56] bg-[#10243D] text-[#A5B4C8] hover:border-[#3D8BFF]/40 hover:text-[#F5F8FF]"
                   }`}
                 >
                   {tab.label}
@@ -419,14 +418,11 @@ export function WorkerDashboard() {
 
           {isIssuesLoading ? (
             <div className="space-y-3">
-              <div className="h-32 animate-pulse rounded-xl bg-slate-100" />
-              <div className="h-32 animate-pulse rounded-xl bg-slate-100" />
+              <div className="h-32 animate-pulse rounded-xl bg-[#10243D]" />
+              <div className="h-32 animate-pulse rounded-xl bg-[#10243D]" />
             </div>
           ) : issuesError && workerTasks.length === 0 ? (
-            <EmptyState
-              title="Unable to load tasks"
-              message={issuesError}
-            />
+            <EmptyState title="Unable to load tasks" message={issuesError} />
           ) : filteredTasks.length === 0 ? (
             <EmptyState
               title="No tasks in this view"
@@ -437,46 +433,46 @@ export function WorkerDashboard() {
               {filteredTasks.map((task) => (
                 <div
                   key={task.id}
-                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+                  className="rounded-2xl border border-[#263C56] bg-[#10243D] p-4 shadow-[var(--shadow-card)]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-slate-600">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded bg-[#152C48] px-2 py-0.5 font-mono text-xs font-semibold text-[#63D8E8]">
                         {task.id}
                       </span>
                       <StatusBadge status={task.status} />
                       <PriorityBadge priority={task.priority} />
                     </div>
-                    <span className="flex items-center gap-1 text-xs text-slate-400">
+                    <span className="flex items-center gap-1 text-xs text-[#A5B4C8]">
                       <Calendar className="h-3 w-3" />
                       SLA: {formatShortDate(task.slaDeadline)}
                     </span>
                   </div>
 
-                  <h3 className="mt-2 font-semibold text-slate-900">
+                  <h3 className="mt-2 font-semibold text-[#F5F8FF]">
                     {task.title}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-xs text-slate-600">
+                  <p className="mt-1 line-clamp-2 text-xs text-[#A5B4C8]">
                     {task.description}
                   </p>
 
-                  <div className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#166534]" />
+                  <div className="mt-2 flex items-center gap-1.5 text-xs text-[#A5B4C8]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#13B8A6]" />
                     <span className="truncate">
                       {task.ward} • {task.address}
                     </span>
                   </div>
 
                   {task.rejectionReason && task.status !== "resolved" && (
-                    <div className="mt-2 flex items-center gap-1.5 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs text-rose-800">
-                      <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-rose-600" />
+                    <div className="mt-2 flex items-center gap-1.5 rounded-lg border border-red-400/40 bg-red-500/15 px-2.5 py-1.5 text-xs text-red-200">
+                      <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-red-400" />
                       <span className="truncate">
                         Rejected: {task.rejectionReason}
                       </span>
                     </div>
                   )}
 
-                  <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3">
+                  <div className="mt-3 flex flex-col gap-2 border-t border-[#263C56] pt-3 sm:flex-row sm:items-center">
                     {task.status === "assigned" && (
                       <Button
                         variant="primary"
@@ -486,7 +482,7 @@ export function WorkerDashboard() {
                           updateIssueStatus(task.id, "in_progress", workerName)
                         }
                         leftIcon={<Play className="h-3.5 w-3.5" />}
-                        className="flex-1"
+                        className="min-h-[44px] w-full sm:flex-1"
                       >
                         Start Work
                       </Button>
@@ -495,7 +491,7 @@ export function WorkerDashboard() {
                       variant={task.status === "assigned" ? "outline" : "primary"}
                       size="sm"
                       onClick={() => setSelectedTaskId(task.id)}
-                      className="flex-1"
+                      className="min-h-[44px] w-full sm:flex-1"
                     >
                       {task.status === "in_progress"
                         ? "Complete & Upload Proof"
@@ -530,13 +526,13 @@ export function WorkerDashboard() {
               .map((t) => (
                 <div
                   key={t.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5"
+                  className="flex flex-col gap-3 rounded-xl border border-[#263C56] bg-[#10243D] p-3.5 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900">
+                    <p className="truncate text-sm font-semibold text-[#F5F8FF]">
                       {t.title}
                     </p>
-                    <p className="truncate text-xs text-slate-500">
+                    <p className="truncate text-xs text-[#A5B4C8]">
                       {t.ward} • {t.address}
                     </p>
                   </div>
@@ -544,7 +540,7 @@ export function WorkerDashboard() {
                     href={`https://www.google.com/maps/dir/?api=1&destination=${t.latitude},${t.longitude}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-[#166534] hover:bg-emerald-100"
+                    className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#13B8A6]/40 bg-[#13B8A6]/15 px-3.5 py-2 text-xs font-semibold text-[#63D8E8] hover:bg-[#13B8A6]/25 sm:min-h-[38px] sm:w-auto"
                   >
                     <Navigation className="h-3.5 w-3.5" />
                     Directions
@@ -567,27 +563,27 @@ export function WorkerDashboard() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-xl bg-slate-50 p-3 text-center">
-                <p className="text-xs text-slate-500">Verified</p>
-                <p className="mt-1 text-xl font-bold text-emerald-700">
+              <div className="rounded-xl border border-[#263C56] bg-[#0B1F36] p-3 text-center">
+                <p className="text-xs text-[#A5B4C8]">Completed</p>
+                <p className="mt-1 text-xl font-bold text-[#34D399]">
                   {metrics.completedCount}
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3 text-center">
-                <p className="text-xs text-slate-500">Pending Review</p>
-                <p className="mt-1 text-xl font-bold text-purple-700">
+              <div className="rounded-xl border border-[#263C56] bg-[#0B1F36] p-3 text-center">
+                <p className="text-xs text-[#A5B4C8]">Pending Review</p>
+                <p className="mt-1 text-xl font-bold text-[#E6B65C]">
                   {metrics.pendingVerificationCount}
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3 text-center">
-                <p className="text-xs text-slate-500">Rejected</p>
-                <p className="mt-1 text-xl font-bold text-rose-600">
+              <div className="rounded-xl border border-[#263C56] bg-[#0B1F36] p-3 text-center">
+                <p className="text-xs text-[#A5B4C8]">Rejected</p>
+                <p className="mt-1 text-xl font-bold text-red-400">
                   {metrics.rejectedCount}
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3 text-center">
-                <p className="text-xs text-slate-500">Avg Time</p>
-                <p className="mt-1 text-xl font-bold text-slate-900">
+              <div className="rounded-xl border border-[#263C56] bg-[#0B1F36] p-3 text-center">
+                <p className="text-xs text-[#A5B4C8]">Avg Time</p>
+                <p className="mt-1 text-xl font-bold text-[#63D8E8]">
                   {metrics.avgCompletionHours !== null
                     ? `${metrics.avgCompletionHours}h`
                     : "—"}
@@ -596,8 +592,8 @@ export function WorkerDashboard() {
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Recent Completed & Active Tasks
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#A5B4C8]">
+                Recent Completed &amp; Active Tasks
               </p>
               {workerTasks.length === 0 ? (
                 <EmptyState
@@ -610,18 +606,20 @@ export function WorkerDashboard() {
                     key={t.id}
                     type="button"
                     onClick={() => setSelectedTaskId(t.id)}
-                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 text-left hover:bg-slate-50"
+                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#263C56] bg-[#0B1F36] p-3 text-left transition-colors hover:border-[#3D8BFF]/50 hover:bg-[#152C48] cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-slate-900">
+                      <p className="truncate text-sm font-medium text-[#F5F8FF]">
                         {t.title}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[#A5B4C8]">
                         {CATEGORY_LABELS[t.category]} •{" "}
                         {formatShortDate(t.updatedAt)}
                       </p>
                     </div>
-                    <StatusBadge status={t.status} />
+                    <div className="shrink-0">
+                      <StatusBadge status={t.status} />
+                    </div>
                   </button>
                 ))
               )}

@@ -66,10 +66,10 @@ export function AiVerificationPanel({
 
   const badgeStyle =
     result?.recommendation === "Likely Resolved"
-      ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+      ? "bg-[#16A67A]/20 text-[#34D399] border-[#16A67A]/40"
       : result?.recommendation === "Likely Not Resolved"
-      ? "bg-rose-100 text-rose-800 border-rose-200"
-      : "bg-amber-100 text-amber-800 border-amber-200";
+      ? "bg-red-500/15 text-red-300 border-red-400/40"
+      : "bg-[#E6B65C]/15 text-[#E6B65C] border-[#E6B65C]/40";
 
   const RecommendationIcon =
     result?.recommendation === "Likely Resolved"
@@ -79,11 +79,11 @@ export function AiVerificationPanel({
       : HelpCircle;
 
   return (
-    <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-3.5">
+    <div className="space-y-3 rounded-xl border border-[#263C56] bg-[#0B1F36] p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-indigo-600" />
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-800">
+          <Sparkles className="h-4 w-4 text-[#63D8E8]" />
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#F5F8FF]">
             Gemini AI Verification (Advisory Only)
           </span>
         </div>
@@ -106,11 +106,11 @@ export function AiVerificationPanel({
       </div>
 
       {error && (
-        <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-800">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+        <div className="flex items-start gap-2 rounded-lg border border-[#E6B65C]/40 bg-[#E6B65C]/10 p-2.5 text-xs text-[#E6B65C]">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E6B65C]" />
           <div>
             <p className="font-medium">AI Check Unavailable</p>
-            <p className="mt-0.5 text-amber-700">{error}</p>
+            <p className="mt-0.5 text-[#F5F8FF]/80">{error}</p>
           </div>
         </div>
       )}
@@ -124,58 +124,58 @@ export function AiVerificationPanel({
               <RecommendationIcon className="h-3.5 w-3.5" />
               {result.recommendation}
             </span>
-            <span className="font-medium text-slate-600">
+            <span className="font-medium text-[#A5B4C8]">
               Confidence:{" "}
-              <strong className="text-slate-900">
+              <strong className="text-[#F5F8FF]">
                 {Math.round(result.confidence_score)}%
               </strong>
             </span>
           </div>
 
           <div className="grid gap-2 sm:grid-cols-2">
-            <div className="rounded-lg bg-slate-50 p-2">
-              <p className="font-semibold text-slate-700">Before Condition</p>
-              <p className="mt-0.5 text-slate-600">
+            <div className="rounded-lg border border-[#263C56] bg-[#10243D] p-2.5">
+              <p className="font-semibold text-[#F5F8FF]">Before Condition</p>
+              <p className="mt-0.5 text-[#A5B4C8]">
                 {result.before_image_condition}
               </p>
             </div>
-            <div className="rounded-lg bg-slate-50 p-2">
-              <p className="font-semibold text-slate-700">After Condition</p>
-              <p className="mt-0.5 text-slate-600">
+            <div className="rounded-lg border border-[#263C56] bg-[#10243D] p-2.5">
+              <p className="font-semibold text-[#F5F8FF]">After Condition</p>
+              <p className="mt-0.5 text-[#A5B4C8]">
                 {result.after_image_condition}
               </p>
             </div>
           </div>
 
           <div className="grid gap-2 sm:grid-cols-3">
-            <div className="rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1.5">
-              <span className="text-slate-500">Issue Type Match: </span>
-              <strong className="text-slate-900">
+            <div className="rounded-lg border border-[#263C56] bg-[#10243D] px-2.5 py-1.5">
+              <span className="text-[#A5B4C8]">Issue Type Match: </span>
+              <strong className="text-[#F5F8FF]">
                 {result.issue_type_match ? "Yes" : "No"}
               </strong>
             </div>
-            <div className="rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1.5">
-              <span className="text-slate-500">Visible Improvement: </span>
-              <strong className="text-slate-900">
+            <div className="rounded-lg border border-[#263C56] bg-[#10243D] px-2.5 py-1.5">
+              <span className="text-[#A5B4C8]">Visible Improvement: </span>
+              <strong className="text-[#F5F8FF]">
                 {result.visible_improvement ? "Yes" : "No"}
               </strong>
             </div>
-            <div className="rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-1.5 sm:col-span-1">
-              <span className="text-slate-500">Remaining: </span>
-              <strong className="text-slate-900">
+            <div className="rounded-lg border border-[#263C56] bg-[#10243D] px-2.5 py-1.5 sm:col-span-1">
+              <span className="text-[#A5B4C8]">Remaining: </span>
+              <strong className="text-[#F5F8FF]">
                 {result.remaining_problem}
               </strong>
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-[#A5B4C8]/80">
             AI output is advisory only and never auto-approves or closes an
             issue. Coordinator review is required.
           </p>
         </div>
       ) : (
         !error && (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#A5B4C8]">
             {loading
               ? "Comparing before and after sanitation photos with Gemini..."
               : "No AI comparison run yet. Click 'Run AI Check' or proceed with manual verification."}

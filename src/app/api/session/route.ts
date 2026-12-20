@@ -14,6 +14,11 @@ interface CreateSessionBody {
   phone?: string;
   ward?: string;
   address?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  requestedRole?: "resident" | "coordinator" | "worker";
+  organization?: string;
+  staffId?: string;
 }
 
 export async function GET() {
@@ -34,7 +39,18 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = (await request.json()) as CreateSessionBody;
-    const { idToken, fullName, phone, ward, address } = body;
+    const {
+      idToken,
+      fullName,
+      phone,
+      ward,
+      address,
+      latitude,
+      longitude,
+      requestedRole,
+      organization,
+      staffId,
+    } = body;
 
     if (!idToken || typeof idToken !== "string") {
       return NextResponse.json(
@@ -52,13 +68,17 @@ export async function POST(request: NextRequest) {
 
     // Role integrity: never accept a role from client input.
     // New accounts always start as 'resident'; existing accounts keep their server-stored role.
-    let authoritativeRole = normalizeRole(
+    const authoritativeRole = normalizeRole(
       existingSnap.exists ? existingSnap.data()?.role : "resident"
     );
 
     const existingData = existingSnap.exists ? existingSnap.data() : undefined;
 
-    const profile = {
+    const isStaffApplication =
+      !existingSnap.exists &&
+      (requestedRole === "coordinator" || requestedRole === "worker");
+
+    const profile: Record<string, unknown> = {
       uid: decoded.uid,
       email: decoded.email || (existingData?.email as string) || "",
       fullName:
@@ -76,8 +96,31 @@ export async function POST(request: NextRequest) {
       role: authoritativeRole,
       ward: (existingData?.ward as string) || ward?.trim() || null,
       address: (existingData?.address as string) || address?.trim() || "",
+      latitude:
+        typeof existingData?.latitude === "number"
+          ? existingData.latitude
+          : typeof latitude === "number" && Number.isFinite(latitude)
+            ? latitude
+            : null,
+      longitude:
+        typeof existingData?.longitude === "number"
+          ? existingData.longitude
+          : typeof longitude === "number" && Number.isFinite(longitude)
+            ? longitude
+            : null,
       updatedAt: new Date().toISOString(),
     };
+
+    if (existingData?.staffStatus || isStaffApplication) {
+      profile.staffStatus =
+        (existingData?.staffStatus as string) || "pending";
+      profile.requestedRole =
+        (existingData?.requestedRole as string) || requestedRole;
+      profile.organization =
+        (existingData?.organization as string) || organization?.trim() || "";
+      profile.staffId =
+        (existingData?.staffId as string) || staffId?.trim() || "";
+    }
 
     if (!existingSnap.exists) {
       await userRef.set({
